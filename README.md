@@ -1,93 +1,75 @@
 # Shortcut Manager
 
-ソースコード: [MIT License](LICENSE)。再配布するruntime・素材の表記は [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) を参照してください。
-v1.0.0の進捗・判断・実行済み検証は [実装計画](docs/implementation/PLAN_v1.0.0.md) で追跡します。
-対応環境と未検証条件は [環境マトリクス](docs/verification/ENVIRONMENT_MATRIX.md) にまとめています。v1.0.0の全環境確認は継続中です。
-既存のunpacked拡張の更新は [中断復旧付き更新手順](docs/verification/EXTENSION_UPDATE.md) を参照してください。
-各版の公開・所有者PC更新の実績は [公開後記録](docs/releases/POST_RELEASE.md) にまとめています。
-保存情報と削除方法は [プライバシーポリシー](PRIVACY.md)、Store提出の準備と未実施工程は [提出計画](docs/design/CHROME_WEB_STORE_SUBMISSION.md) を参照してください。Chrome Web Storeでの正式配布は準備中です。
+よく使うWebサイトやアプリを、Windowsのショートカットキーですぐに開ける無料のツールです。たとえば、毎日見るページを `Ctrl+Alt+Q` に登録しておけば、キーを押すだけで既定のブラウザーで開けます。
 
-[v1.0.0をGitHubで公開しています](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.0)。更新前のバックアップと旧版に戻す手順は [リリースノート](docs/releases/v1.0.0.md) を参照してください。
+Windows標準のショートカット機能を使うため、設定を反映した後は、Shortcut Managerを閉じてもキーを使えます。
 
-Windows の `Ctrl+Alt+A-Z` を、常駐プロセスなしで Website / Application / BAT・CMD / Chrome タブグループへ割り当てるローカル管理ツールです。Windows Shell の Start Menu `.lnk` HotKey を利用するため、Managerを閉じてもショートカットは動き続けます。
+**[Windows版インストーラーをダウンロード（v1.0.0、x64）](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-Setup-win-x64-v1.0.0.exe)**
+
+[GitHubの配布ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.0) · [画像付きの使い方](docs/quickstart/README.md)
+
+![Shortcut Managerの一覧画面。サンプルのWebサイトにCtrl+Alt+Qが割り当てられています。](docs/quickstart/03-applied.png)
+
+## 登録できるもの
+
+`Ctrl+Alt` と `A`〜`Z` のいずれかを組み合わせて、次の操作を割り当てられます。
+
+| 登録するもの | キーを押したときの動作 |
+| --- | --- |
+| Webサイト | 指定したページを既定のブラウザーで開きます。 |
+| Windowsアプリ | 指定したアプリを起動します。 |
+| BAT・CMDファイル | 指定したファイルを元の場所から実行します。 |
+| Chromeのタブグループ | Chromeで開いているグループを展開・折りたたみします。別途、Tab Bridge拡張が必要です。 |
 
 ## クイックスタート
 
-初回はアプリのガイドでWebサイト1件の登録から案内します。閉じた後も「使い方」から再開できます。キーは一覧から選べるので、登録時に実際のCtrl+Altを押す必要はありません。オフラインの症状別ヘルプと「情報」からの版確認も利用できます。
+### 1. インストールする
 
-登録、初回ガイド、反映後の状態は [画面付きクイックスタート](docs/quickstart/README.md) で確認できます。
+配布ファイルは **Windows x64向け**です。管理者権限や .NET Runtime の追加インストールは不要です。Windowsのバージョンごとの確認状況は [対応環境と検証状況](docs/verification/ENVIRONMENT_MATRIX.md) をご覧ください。
 
-1. [v1.0.0の公開ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.0) の「Assets」から `ShortcutManager-Setup-win-x64-v1.0.0.exe` を取得して実行します。インストール後、スタートメニューの「Shortcut Manager」から起動します。管理者権限や別途.NET Runtimeの導入は不要です。
-2. 初回ガイドの「Webサイトを追加」、または一覧の「追加」から、例として `https://example.com/` を登録します。空いているキーを選んで「候補に保存」を押します。既存のファイルは「既存をスキャン」から取り込めます。
-3. 一覧から登録した割当を選び、「対象をテスト」でURLが開くことを確認します。「変更を反映」を実行します。初回ガイド内でも同じ操作ができます。キーが反応しない場合はエクスプローラーの再起動を試せます。
-4. Managerを閉じ、割り当てた `Ctrl+Alt+キー` を押して同じURLが開くことを確認します。
+インストーラーは未署名のため、WindowsのSmartScreenが警告を表示することがあります。配布ページの `SHA256SUMS.txt` で、ダウンロードしたファイルの SHA-256 を照合できます。
 
-Webサイトの登録にはChrome拡張は不要です。Chromeタブグループを登録する場合は、同じ公開ページの `ShortcutManager-TabBridge-v1.0.0.zip` を展開します。`chrome://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `manifest.json` があるフォルダを選びます。拡張メニューの「IDをコピー」で取得した32文字のIDを、Managerの「設定」に入力します。
+1. GitHubの配布ページの「Assets（配布ファイル）」から `ShortcutManager-Setup-win-x64-v1.0.0.exe` をダウンロードして実行します。GitHubへのサインインは不要です。
+2. インストールが終わったら、Windowsのスタートメニューから「Shortcut Manager」を開きます。
 
-Applyは、検証 → 外部競合scan → staging生成 → `.lnk` read-back検証 → 自動backup → ownership確認 → commit の順に動作し、失敗時は以前のconfigと管理 `.lnk` を復元します。Markerのない非空フォルダや管理外shortcutは変更しません。
+### 2. Webサイトを1件登録する
 
-バックアップには保存済み設定・管理リンク・反映状態が含まれます。外部BAT/CMDや参照元lnk、アプリ本体、Chrome拡張の設定やタブ、未適用の編集は含みません。外部ファイルは別途保管してください。復元前には不足するファイルのパスを確認でき、不足があれば現在の状態を変更せず停止します。移動した外部ファイルは元の場所へ戻すか、参照先を修正してバックアップを作り直してください。復元後も、Explorer再起動を辞退した場合は反映待ちの案内が残ります。
+1. 初回ガイドで「Webサイトを追加」を選びます。ガイドを閉じている場合は「使い方」から開き直せます。
+2. 名前に「サンプル」、URLに `https://example.com/` を入力します。空いている文字キーを一覧から選び、「候補に保存」を押します。ここでは `Q` を例にします。
+3. 「対象をテスト」を押し、ページが開くことを確認します。次に「変更を反映」を押して、Windowsにキーを登録します。「候補に保存」した時点では編集中の一覧に追加されます。
+4. Shortcut Managerとテストで開いたページを閉じ、`Ctrl+Alt+Q` を押します。同じページが開けば登録完了です。
 
-HotKeyの変更にはExplorerの登録更新が必要です。反映を後回しにした場合は「Explorerを再起動」から実行できます。タスクバーとデスクトップが一時的に消え、開いているExplorer画面が閉じる可能性があるため、ファイルのコピーや移動が終わってから実行してください。WindowsがShellを自動復帰するのを待つことで、余分なファイル管理ウィンドウの起動を避けます。
+Webサイト、Windowsアプリ、BAT・CMDファイルの登録には、Chrome拡張は不要です。[登録画面を見ながら進める](docs/quickstart/README.md)
 
-## HotKeyだけが遅い場合
+### Chromeのタブグループを使う場合
 
-「起動診断」で、Windows Shellの応答待ちに関係し得る候補を確認できます。診断は手動・読み取り専用で、他アプリの自動終了や外部送信を行いません。候補は原因の断定ではありません。作業を保存して通常終了し、同じリンクの直接実行と実キーの反応を比較してください。詳細は [起動遅延の検証](docs/verification/LATENCY_2026-10-30.md) を参照してください。
+Chrome Web Storeでの配布は準備中です。現在はGitHubで配布している **Shortcut Manager Tab Bridge** を手動で読み込めます。
 
-## 起動時の自動監査・修復
+1. [Tab BridgeのZIP（v1.0.0）](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-TabBridge-v1.0.0.zip) をダウンロードし、今後も使うフォルダーに展開します。
+2. 対象のタブグループがあるChromeプロファイルで `chrome://extensions` を開きます。「デベロッパー モード」を有効にし、「パッケージ化されていない拡張機能を読み込む」から `manifest.json` のあるフォルダーを選びます。
+3. Chromeの拡張メニューから「Shortcut Manager Tab Bridge」を開き、「IDをコピー」を押します。Shortcut Managerの「設定」にある「拡張機能ID」へ貼り付け、「候補に保存」を押します。
+4. Chromeで対象グループを開き、名前を付けます。Shortcut Managerの「追加」で「Chromeタブグループ」を選び、Chromeと同じグループ名と空いているキーを登録します。「対象をテスト」で動作を確認し、「変更を反映」したら、実際にキーを押して試します。
 
-Applyが中断していた場合は、保存したジャーナルから以前の完全な状態へ復旧してから監査します。復旧データの破損や中断後の手動変更が見つかった場合は、退避データを残して停止します。旧版Managerは終了してから更新してください。互換性と更新順序は [v1.0.0リリースノート](docs/releases/v1.0.0.md) を参照してください。
+対象はChromeで現在開いているグループです。折りたたんでいるグループはキーで展開できます。Chromeに保存して閉じたグループは、先にChrome側で開いてください。接続できないときは、拡張メニューの「導入・接続の確認手順」をご覧ください。
 
-起動時に、保存済みconfig.jsonと管理対象の実際の `.lnk` を照合します。欠落、HotKey・起動先・引数などの改変、設定にない古い管理リンクを検出すると、自動バックアップを作成してから修復します。一致していれば書き込みは行いません。修復後に表示される確認からExplorerを再起動できます。
+## キーが反応しないとき
 
-管理外HotKeyの競合、管理フォルダの所有権異常、無効なconfig、想定外のファイルがある場合は、自動修復を中止して状態欄に理由を表示します。監査はファイル上の設定を対象とし、ほかの常駐アプリが取得するキーやExplorer内部の現在の登録表までは列挙できません。
+- **「対象をテスト」でも開かない場合**は、登録したURLやファイルの場所を確認します。Chromeタブグループの場合は、グループ名と拡張を有効にしたChromeプロファイルも確認します。
+- **テストでは開く場合**は、「変更を反映」が済んでいるか確認します。同じキーを別のショートカットやアプリが使っている場合は、別の文字キーを試します。
+- Windowsへの登録を更新するには、「確認と復旧」から「エクスプローラーを再起動…」を選べます。タスクバーやデスクトップが一時的に消え、開いているフォルダーのウィンドウが閉じることがあります。ファイルのコピーや移動が終わってから実行してください。
 
-## インストール・更新・アンインストール
+症状別の案内は、アプリの「使い方」からオフラインでも確認できます。不具合の報告には、アプリのバージョン、Windowsのバージョン、再現手順を書いてください。設定ファイルや個人のURL・パスを添付せずに報告できます。[GitHub Issues](https://github.com/Soki0909/windows-shortcut-manager/issues)
 
-インストール先は `%LOCALAPPDATA%\Programs\Shortcut Manager`。管理者権限や別途.NET Runtimeの導入は不要です。同じインストーラーを再実行するとアプリを更新でき、設定とバックアップを引き継ぎます。デスクトップアイコンは任意です。
+## バックアップ・更新・削除
 
-Windowsの「インストールされているアプリ」からアンインストールできます。設定・バックアップ・管理HotKeyは保持するため、アンインストール後も登録済みキーは動き、再インストールすれば設定を再利用できます。Chrome拡張機能の導入は別途必要です。配布EXEは現時点で未署名です。
+- **バックアップと復元**。変更を反映するときに、保存済み設定と管理ショートカットなどを自動でバックアップします。「確認と復旧」から内容を確認して復元できます。登録先の外部ファイルやChromeのタブは別途保管してください。
+- **更新**。更新版のインストーラーを実行すると、設定とバックアップを引き継ぎます。更新前のバックアップや旧版に戻す手順は [リリースノート](docs/releases/v1.0.0.md) をご覧ください。Tab Bridgeは [拡張の更新手順](docs/verification/EXTENSION_UPDATE.md) を参照してください。
+- **アンインストール**。Windowsの「インストールされているアプリ」から本体を削除できます。通常のアンインストールでは、設定、バックアップ、登録済みのショートカットキーは残ります。キーを解除したり保存データも削除したりするには、アンインストール前にアプリの「確認と復旧」→「削除の準備・データ削除と復元…」を開いてください。
 
-## 開発
+設定やログはPC内に保存されます。テレメトリの送信やクラウド同期はありません。保存する項目と削除方法は [プライバシーポリシー](PRIVACY.md) をご覧ください。
 
-普段はスタートメニューの「Shortcut Manager」（インストール済み製品版）を使います。開発確認はリポジトリから次を実行してください。
+## 開発・ライセンス
 
-```powershell
-./scripts/run-debug.ps1
-```
+開発環境の準備と変更の送り方は [開発への参加](CONTRIBUTING.md)、動作の確認結果は [検証記録](docs/verification/VERIFICATION.md)、配布ビルドの手順は [リリースワークフロー](.github/workflows/release.yml) にあります。脆弱性の報告先は [セキュリティポリシー](SECURITY.md) をご覧ください。
 
-`ShortcutManager.Debug.exe` が起動し、タイトルに `[DEBUG]`、ロゴにオレンジ色の D が表示されます。設定・バックアップは `%LOCALAPPDATA%\ShortcutManager.Debug`、管理ショートカットはスタートメニュー配下の `Shortcut Manager Debug` に分離します。初回は空の設定で起動し、製品版の設定を自動では読み込みません。コピーした設定に製品版の管理フォルダ指定があっても、Debug版は専用フォルダを使います。
-
-WindowsのHotKey自体は共通なので、製品版で使用中のキーはDebug版では競合として拒否されます。`run-debug.ps1 -NoLaunch` はビルドのみを行います。製品版の更新はリリースのSetupで行い、開発ビルドではインストール先を上書きしません。配布用 `package.ps1` はReleaseのみを受け付けます。
-
-要件: Windows、.NET 10 SDK、Node.js 22。
-
-```powershell
-./scripts/build.ps1
-./scripts/test.ps1
-$version = ([xml](Get-Content -Raw -LiteralPath 'Directory.Build.props')).Project.PropertyGroup.Version
-./scripts/package.ps1 -Version $version
-# インストーラーを生成する場合（Inno Setupはビルド用のみ）
-./scripts/prepare-installer-tools.ps1
-./scripts/package-installer.ps1 -Version $version -SkipPublish
-```
-
-成果物は `artifacts/` に生成されます。Chrome Extensionはbuild stepを持たないMV3/Vanilla JavaScriptです。
-
-## 保存先
-
-- config: `%LOCALAPPDATA%\ShortcutManager\config.json`
-- logs: `%LOCALAPPDATA%\ShortcutManager\logs\shortcut-manager.log`
-- backups: `%LOCALAPPDATA%\ShortcutManager\backups\`
-- managed shortcuts: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Shortcut Manager\`
-
-個人固有のbootstrap configやscan結果はgitignoredの `local/` に置いてください。テレメトリ、外部backend、cloud syncはありません。
-
-## 制限
-
-- 実行中プロセスが `RegisterHotKey` で取得した全HotKeyは静的列挙できません。Apply後の実機テストが必要です。
-- Chromeで保存済みでも閉じているタブグループはChrome公開APIから再オープンできません。
-- v1.0.0のWindows ZIP内の本体とSetupは未署名です。SmartScreenの警告対象になり得ます。
-- Chrome Web Store / Microsoft Storeへの公開とコード署名は、所有者アカウント・credentialが必要な別工程です。
-
-詳細は [要件](docs/requirements/shortcut-manager-requirements-v1.0.md)、[設計](docs/design/02_SYSTEM_ARCHITECTURE.md)、[検証記録](docs/verification/VERIFICATION.md) を参照してください。
+ソースコードは [MIT License](LICENSE) で公開しています。同梱するランタイムや素材のライセンスは [第三者ライセンス表記](THIRD-PARTY-NOTICES.md) にまとめています。
