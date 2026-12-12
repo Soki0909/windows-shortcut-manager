@@ -8,10 +8,11 @@ MITの条件は著作権表示・許諾文の保持です。第三者の著作�
 
 | 対象 | 条件・出所 | 配布時の表記 |
 | --- | --- | --- |
-| Shortcut Manager / Tab Bridge | MIT、Shortcut Manager contributors | `LICENSE` |
+| Shortcut Manager / Tab Bridge のコード | MIT、Shortcut Manager contributors | `LICENSE` |
 | .NET self-contained runtime | Microsoft .NET、MITと第三者コンポーネントの条件 | Windows配布物の `licenses/` に、実際に復元したruntimeパッケージのLICENSE/NOTICESをそのまま収録 |
 | WPF / Windows Desktop runtime | Microsoft .NET WPF、MITと各コンポーネントの条件 | 同上。ライセンス文はruntimeパッケージに付属するものを正本とする |
 | 製品ロゴ | 所有者提供、製品への組込みを所有者承認済み | `BRANDING.md`（元文書: `assets/branding/README.md`）。第三者権利の独立した調査済みという意味ではない |
+| Tab Bridge のアイコン（16、32、48、128 px） | プロジェクト所有者が生成AIを使って自作した素材（2026-12-12に所有者確認） | 拡張の `icons/`（リポジトリでは `src/ChromeExtension/icons/`） |
 
 Tab Bridgeにはnpmパッケージや.NET runtimeを同梱しません。ChromeのAPI・WindowsのCOM/APIは各プラットフォームから提供され、製品が再配布するライブラリではありません。
 
