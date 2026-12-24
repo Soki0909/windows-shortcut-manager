@@ -16,6 +16,6 @@ svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetic
 <rect x="0" y="7" width="370" height="50" rx="12" class="f-keyLine"/>
 <rect x="0.75" y="1.75" width="368.5" height="48.5" rx="11.5" class="key"/>
 <text x="24" y="32.5" font-size="18" class="text" font-weight="700">Tab Bridgeをダウンロード</text>
-<text x="396" y="32" font-size="15" class="muted">ZIP・v1.0.0</text>
+<text x="396" y="32" font-size="15" class="muted">ZIP・v1.0.1</text>
 <path class="arrow" stroke-width="3" d="M339 15v14m-6 -6l6 6l6 -6M330 30v6h18v-6"/>
 </svg>

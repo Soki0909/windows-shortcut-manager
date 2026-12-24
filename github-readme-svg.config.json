@@ -36,8 +36,8 @@
       "alt": "キーを押すと、すぐ開く。Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される図。設定を反映した後は、アプリを閉じても使えます。"
     },
     "download": {
-      "alt": "Windows版インストーラーをダウンロード（v1.0.0、x64）。無料。管理者権限と.NET Runtimeの追加は不要。",
-      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-Setup-win-x64-v1.0.0.exe"
+      "alt": "Windows版インストーラーをダウンロード（v1.0.1、x64）。無料。管理者権限と.NET Runtimeの追加は不要。",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-Setup-win-x64-v1.0.1.exe"
     },
     "h-kinds": {
       "alt": "01 登録できるもの"
@@ -85,7 +85,7 @@
     },
     "link-releases": {
       "alt": "GitHubの配布ページ（ファイル一覧とSHA-256）",
-      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.0"
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1"
     },
     "link-guide": {
       "alt": "画像付きの使い方（インストールから登録まで）",
@@ -100,8 +100,8 @@
       "href": "docs/quickstart/README.md"
     },
     "link-bridge": {
-      "alt": "Tab Bridgeをダウンロード（ZIP・v1.0.0）",
-      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-TabBridge-v1.0.0.zip"
+      "alt": "Tab Bridgeをダウンロード（ZIP・v1.0.1）",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-TabBridge-v1.0.1.zip"
     },
     "link-issues": {
       "alt": "不具合を報告する（GitHub Issues）",
@@ -109,7 +109,7 @@
     },
     "link-notes": {
       "alt": "リリースノート（更新前や旧版に戻す手順）",
-      "href": "docs/releases/v1.0.0.md"
+      "href": "docs/releases/v1.0.1.md"
     },
     "link-extension": {
       "alt": "拡張の更新手順（Tab Bridgeの更新）",
@@ -181,7 +181,7 @@
     },
     "closing": {
       "alt": "まずは1つ、登録してみる。Windows版をダウンロード",
-      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-Setup-win-x64-v1.0.0.exe"
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-Setup-win-x64-v1.0.1.exe"
     }
   }
 }

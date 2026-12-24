@@ -17,6 +17,6 @@ svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetic
 <rect x="0" y="1" width="430" height="72" rx="14" class="f-primary"/>
 <path class="icon" stroke-width="4" d="M46 25v17m-8 -8l8 8l8 -8M32 43v6h28v-6"/>
 <text x="82" y="46" font-size="25" class="onPrimary" font-weight="700">Windows版をダウンロード</text>
-<text x="456" y="34" font-size="17" class="muted">v1.0.0（x64）・無料</text>
+<text x="456" y="34" font-size="17" class="muted">v1.0.1（x64）・無料</text>
 <text x="456" y="59" font-size="17" class="muted">管理者権限も.NETの追加も不要</text>
 </svg>

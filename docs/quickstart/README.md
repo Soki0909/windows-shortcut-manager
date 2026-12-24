@@ -1,6 +1,6 @@
 # Webサイトをショートカットキーで開く
 
-[v1.0.0の公開ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.0) から `ShortcutManager-Setup-win-x64-v1.0.0.exe` を取得し、導入後にスタートメニューの「Shortcut Manager」を開きます。Webサイト1件の登録には管理者権限、追加の.NET Runtime、Chrome拡張機能は不要です。Chromeタブグループへ割り当てる場合は [拡張の導入手順](../../README.md#クイックスタート) を参照してください。
+[v1.0.1の公開ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1) から `ShortcutManager-Setup-win-x64-v1.0.1.exe` を取得し、導入後にスタートメニューの「Shortcut Manager」を開きます。Webサイト1件の登録には管理者権限、追加の.NET Runtime、Chrome拡張機能は不要です。Chromeタブグループへ割り当てる場合は [拡張の導入手順](../../README.md#クイックスタート) を参照してください。
 
 ## 1. 名前・URL・キーを登録する
 

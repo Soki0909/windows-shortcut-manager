@@ -1,5 +1,10 @@
 # Shortcut Manager Verification
 
+## v1.0.1 の公開と所有者PCの更新（2026-12-24）
+
+- SDK 10.0.405／同梱ランタイム10.0.16で、CIのCore39件・Windows294件・拡張31件と、公開v1.0.0との往復更新が成功。公開4資産を照合し、所有者PCの本体を更新した。拡張の更新と物理キー、実画面は未確認。[公開後記録](../releases/post-release/v1.0.1.md)
+- SDK 11（PR #213）は、要件の.NET 10 LTSを維持するため採用しない。
+
 ## 公式Setupによるv1.0.0のロールバック検証（2026-11-23）
 
 - 公開済みv1.0.0とv0.4.0のSetupを、公開SHA-256とタグに固定。使い捨てWindows runnerで v1.0.0 → v0.4.0 → v1.0.0 を順に導入し、版・ソース・登録・設定の検証と、隔離した保存データ・リンク・キー属性の保持を確認した。[PR #188 CI](https://github.com/Soki0909/windows-shortcut-manager/actions/runs/45138068604/attempts/2)
