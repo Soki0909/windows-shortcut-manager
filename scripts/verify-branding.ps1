@@ -1,4 +1,4 @@
-param([string]$Version = '1.0.0')
+param([string]$Version = '1.0.1')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..").Path
 $setupPath = Join-Path $root "artifacts/ShortcutManager-Setup-win-x64-v$Version.exe"
