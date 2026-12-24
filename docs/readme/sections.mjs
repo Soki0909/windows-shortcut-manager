@@ -15,7 +15,7 @@ ${s ? text(x + 10, y + 20, s, 14) : ""}`;
 const pointer = (x, y) => `<path class="pointer" d="M${x} ${y}v17l4.5-4 3 7 3.4-1.5-3-6.8h6z"/>`;
 const pointerCss = (t) => `.pointer{fill:${t.text};stroke:${t.surface};stroke-width:1.5}`;
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 // ---- download ------------------------------------------------------------------------------
 const tray = (x, y) => `<path class="icon" stroke-width="4" d="M${x + 14} ${y}v17m-8 -8l8 8l8 -8M${x} ${y + 18}v6h28v-6"/>`;
 export function download(W, theme) {
