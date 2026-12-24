@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="70" viewBox="0 0 324 70">
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+.f-panel{fill:#1B1D42}.f-line{fill:#3A3D78}.f-surface{fill:#262956}.f-bar{fill:#30346A}.f-soft{fill:#474C8C}.f-text{fill:#F3F4FF}.f-muted{fill:#B7BCE4}.f-key{fill:#30346A}.f-keyLine{fill:#5A5FA6}.f-primary{fill:#5F58EC}.f-onPrimary{fill:#FFFFFF}.f-arrow{fill:#9EA0FF}.f-saved{fill:#16392F}.f-savedLine{fill:#3E9C7D}.f-savedText{fill:#8FE0C4}.f-changed{fill:#322F6E}.f-changedLine{fill:#8886EA}.f-changedText{fill:#D6D4FF}.f-console{fill:#0F1029}.f-consoleText{fill:#E2E3FF}.f-flow{fill:#A3A8D2}.f-hero{fill:#2A2874}.f-heroLine{fill:#4843B4}.f-heroText{fill:#FFFFFF}.f-heroSub{fill:#C5C8FF}.f-heroKey{fill:#4A40BC}.f-heroKeySide{fill:#171837}.f-hit{fill:#F3F4FF}.f-hitText{fill:#26246A}.f-hitSide{fill:#8886EA}.f-deep{fill:#3A33A8}.f-big{fill:#C5C8FF}.f-warn{fill:#3B2A12}.f-warnLine{fill:#B98540}.f-warnText{fill:#FFD9A0}.f-gone{fill:#A3A8D2}
+.text{fill:#F3F4FF}.muted{fill:#B7BCE4}.onPrimary{fill:#FFFFFF}.savedText{fill:#8FE0C4}.changedText{fill:#D6D4FF}.consoleText{fill:#E2E3FF}
+.panel{fill:#1B1D42;stroke:#3A3D78}.win{fill:#262956;stroke:#5A5FA6;stroke-width:1.5}.field{fill:#262956;stroke:#3A3D78}
+.key{fill:#30346A;stroke:#5A5FA6;stroke-width:1.5}.saved{fill:#16392F;stroke:#3E9C7D;stroke-width:1.5}.changed{fill:#322F6E;stroke:#8886EA;stroke-width:1.5}
+.icon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.glyph{fill:none;stroke:#B7BCE4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.warn{fill:#3B2A12;stroke:#B98540;stroke-width:1.5}.gone{fill:none;stroke:#A3A8D2;stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:#2A2874;stroke:#4843B4}
+.plus{fill:none;stroke:#A3A8D2;stroke-width:2;stroke-linecap:round}.tab{fill:#30346A;stroke:#5A5FA6}.group{stroke:#9EA0FF;stroke-width:3;stroke-linecap:round}
+.prompt{fill:none;stroke:#E2E3FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dim{opacity:.55}
+.arrow{fill:none;stroke:#9EA0FF;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#A3A8D2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rule{stroke:#5A5FA6;stroke-width:1.5}</style>
+<text x="0" y="30" font-size="19" class="text" font-weight="700">検証記録</text>
+<text x="0" y="54" font-size="15" class="muted">動作の確認結果</text>
+<g class="arrow " stroke-width="5"><path pathLength="1" class="shaft" d="M296 43L314 25"/><path class="head" d="M303.56 25H314V35.44"/></g>
+<path class="rule" d="M0 69H324"/>
+</svg>

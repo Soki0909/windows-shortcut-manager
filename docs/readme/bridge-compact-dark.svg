@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="470" viewBox="0 0 424 470">
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+.f-panel{fill:#1B1D42}.f-line{fill:#3A3D78}.f-surface{fill:#262956}.f-bar{fill:#30346A}.f-soft{fill:#474C8C}.f-text{fill:#F3F4FF}.f-muted{fill:#B7BCE4}.f-key{fill:#30346A}.f-keyLine{fill:#5A5FA6}.f-primary{fill:#5F58EC}.f-onPrimary{fill:#FFFFFF}.f-arrow{fill:#9EA0FF}.f-saved{fill:#16392F}.f-savedLine{fill:#3E9C7D}.f-savedText{fill:#8FE0C4}.f-changed{fill:#322F6E}.f-changedLine{fill:#8886EA}.f-changedText{fill:#D6D4FF}.f-console{fill:#0F1029}.f-consoleText{fill:#E2E3FF}.f-flow{fill:#A3A8D2}.f-hero{fill:#2A2874}.f-heroLine{fill:#4843B4}.f-heroText{fill:#FFFFFF}.f-heroSub{fill:#C5C8FF}.f-heroKey{fill:#4A40BC}.f-heroKeySide{fill:#171837}.f-hit{fill:#F3F4FF}.f-hitText{fill:#26246A}.f-hitSide{fill:#8886EA}.f-deep{fill:#3A33A8}.f-big{fill:#C5C8FF}.f-warn{fill:#3B2A12}.f-warnLine{fill:#B98540}.f-warnText{fill:#FFD9A0}.f-gone{fill:#A3A8D2}
+.text{fill:#F3F4FF}.muted{fill:#B7BCE4}.onPrimary{fill:#FFFFFF}.savedText{fill:#8FE0C4}.changedText{fill:#D6D4FF}.consoleText{fill:#E2E3FF}
+.panel{fill:#1B1D42;stroke:#3A3D78}.win{fill:#262956;stroke:#5A5FA6;stroke-width:1.5}.field{fill:#262956;stroke:#3A3D78}
+.key{fill:#30346A;stroke:#5A5FA6;stroke-width:1.5}.saved{fill:#16392F;stroke:#3E9C7D;stroke-width:1.5}.changed{fill:#322F6E;stroke:#8886EA;stroke-width:1.5}
+.icon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.glyph{fill:none;stroke:#B7BCE4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.warn{fill:#3B2A12;stroke:#B98540;stroke-width:1.5}.gone{fill:none;stroke:#A3A8D2;stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:#2A2874;stroke:#4843B4}
+.plus{fill:none;stroke:#A3A8D2;stroke-width:2;stroke-linecap:round}.tab{fill:#30346A;stroke:#5A5FA6}.group{stroke:#9EA0FF;stroke-width:3;stroke-linecap:round}
+.prompt{fill:none;stroke:#E2E3FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dim{opacity:.55}
+.arrow{fill:none;stroke:#9EA0FF;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#A3A8D2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g transform="translate(0 0)">
+<path class="changed" d="M1 8a6 6 0 0 1 6 -6h16.8l8 9h17.199999999999996a6 6 0 0 1 6 6v28a6 6 0 0 1 -6 6H7a6 6 0 0 1 -6 -6z"/>
+</g>
+<rect x="76" y="10" width="30" height="27" rx="10" class="f-deep"/>
+<rect x="76" y="6" width="30" height="27" rx="10" class="f-primary"/>
+<text x="91" y="25.259999999999998" font-size="16" class="onPrimary" font-weight="700" text-anchor="middle">1</text>
+<text x="116" y="26" font-size="16.5" class="text" font-weight="700">ZIPをフォルダーへ展開</text>
+<path class="flow" d="M28 54v22m-6 -7l6 7l6 -7"/>
+<rect x="76" y="54" width="30" height="27" rx="10" class="f-deep"/>
+<rect x="76" y="50" width="30" height="27" rx="10" class="f-primary"/>
+<text x="91" y="69.26" font-size="16" class="onPrimary" font-weight="700" text-anchor="middle">2</text>
+<text x="116" y="70" font-size="16.5" class="text" font-weight="700">Chromeに読み込む</text>
+<g transform="translate(0 90)">
+<rect x="0.75" y="0.75" width="422.5" height="162.5" rx="10" class="win"/>
+<path class="f-bar" d="M1.5 30V11a9.5 9.5 0 0 1 9.5-9.5H413a9.5 9.5 0 0 1 9.5 9.5V30Z"/>
+<text x="14" y="21" font-size="14.5" class="text" font-weight="700">Chrome</text>
+<path class="glyph" d="M372 15h7M386 11.5h7v7h-7zM401 11.5l7 7m0-7l-7 7"/>
+<text x="14" y="66" font-size="14.5" class="text" font-weight="700">Tab Bridge</text>
+<rect x="314" y="46" width="96" height="30" rx="8" class="key"/>
+<text x="362" y="66" font-size="14" class="text" text-anchor="middle">IDをコピー</text>
+<rect x="14" y="100" width="396" height="34" rx="6" class="f-arrow"/>
+<text x="212" y="123" font-size="15" class="f-surface" font-weight="700" text-anchor="middle">グループ名</text>
+<path class="group" d="M15.5 142H408"/>
+</g>
+<path class="flow" d="M28 264v28m-6 -7l6 7l6 -7"/>
+<rect x="50" y="268" width="30" height="27" rx="10" class="f-deep"/>
+<rect x="50" y="264" width="30" height="27" rx="10" class="f-primary"/>
+<text x="65" y="283.26" font-size="16" class="onPrimary" font-weight="700" text-anchor="middle">3</text>
+<text x="90" y="284" font-size="16.5" class="text" font-weight="700">IDを貼る</text>
+<rect x="296" y="268" width="30" height="27" rx="10" class="f-deep"/>
+<rect x="296" y="264" width="30" height="27" rx="10" class="f-primary"/>
+<text x="311" y="283.26" font-size="16" class="onPrimary" font-weight="700" text-anchor="middle">4</text>
+<text x="336" y="284" font-size="16.5" class="text" font-weight="700">同じ名前</text>
+<g transform="translate(0 304)">
+<rect x="0.75" y="0.75" width="422.5" height="162.5" rx="10" class="win"/>
+<path class="f-bar" d="M1.5 30V11a9.5 9.5 0 0 1 9.5-9.5H413a9.5 9.5 0 0 1 9.5 9.5V30Z"/>
+<rect x="10" y="7.08" width="16.919999999999998" height="16.919999999999998" rx="4.32" class="f-deep"/>
+<rect x="11.44" y="6" width="16.560000000000002" height="16.560000000000002" rx="3.96" class="f-primary"/>
+<path class="icon" stroke-width="1.98" d="M16.48 17.52L22.6 11.399999999999999M18.64 11.399999999999999H22.6V15.36"/>
+<text x="35" y="21" font-size="14.5" class="text" font-weight="700">Shortcut Manager</text>
+<path class="glyph" d="M372 15h7M386 11.5h7v7h-7zM401 11.5l7 7m0-7l-7 7"/>
+<text x="14" y="66" font-size="14.5" class="text">拡張機能ID</text>
+<rect x="98.75" y="46.75" width="310.5" height="28.5" rx="5" class="win"/>
+<g>
+<rect x="14.75" y="98.75" width="38.5" height="38.5" rx="8" class="changed"/>
+<text x="34" y="126" font-size="22" class="text" font-weight="700" text-anchor="middle">G</text>
+</g>
+<rect x="62.75" y="103.75" width="346.5" height="28.5" rx="5" class="win"/>
+<text x="72" y="123" font-size="14" class="text">グループ名</text>
+</g>
+</svg>
