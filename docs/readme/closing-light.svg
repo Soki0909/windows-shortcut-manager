@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="401" viewBox="0 -96 838 401">
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+.f-panel{fill:#F4F6FA}.f-line{fill:#E3E8F0}.f-surface{fill:#FFFFFF}.f-bar{fill:#F8FAFC}.f-soft{fill:#DDE2EC}.f-text{fill:#172033}.f-muted{fill:#5B6478}.f-key{fill:#FFFFFF}.f-keyLine{fill:#C9D0DC}.f-primary{fill:#4F46E5}.f-onPrimary{fill:#FFFFFF}.f-arrow{fill:#4F46E5}.f-saved{fill:#ECF8F3}.f-savedLine{fill:#A9DCCB}.f-savedText{fill:#126E54}.f-changed{fill:#F0EFFF}.f-changedLine{fill:#C9C5FF}.f-changedText{fill:#4338CA}.f-console{fill:#171837}.f-consoleText{fill:#E2E3FF}.f-flow{fill:#667085}.f-hero{fill:#26246A}.f-heroLine{fill:#26246A}.f-heroText{fill:#FFFFFF}.f-heroSub{fill:#C5C8FF}.f-heroKey{fill:#4034AE}.f-heroKeySide{fill:#171837}.f-hit{fill:#FFFFFF}.f-hitText{fill:#26246A}.f-hitSide{fill:#9EA0FF}.f-deep{fill:#26246A}.f-big{fill:#26246A}.f-warn{fill:#FFF6E6}.f-warnLine{fill:#E3B878}.f-warnText{fill:#7A4100}.f-gone{fill:#667085}
+.text{fill:#172033}.muted{fill:#5B6478}.onPrimary{fill:#FFFFFF}.savedText{fill:#126E54}.changedText{fill:#4338CA}.consoleText{fill:#E2E3FF}
+.panel{fill:#F4F6FA;stroke:#E3E8F0}.win{fill:#FFFFFF;stroke:#C9D0DC;stroke-width:1.5}.field{fill:#FFFFFF;stroke:#E3E8F0}
+.key{fill:#FFFFFF;stroke:#C9D0DC;stroke-width:1.5}.saved{fill:#ECF8F3;stroke:#A9DCCB;stroke-width:1.5}.changed{fill:#F0EFFF;stroke:#C9C5FF;stroke-width:1.5}
+.icon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.glyph{fill:none;stroke:#5B6478;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.warn{fill:#FFF6E6;stroke:#E3B878;stroke-width:1.5}.gone{fill:none;stroke:#667085;stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:#26246A;stroke:#26246A}
+.plus{fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round}.tab{fill:#F8FAFC;stroke:#C9D0DC}.group{stroke:#4F46E5;stroke-width:3;stroke-linecap:round}
+.prompt{fill:none;stroke:#E2E3FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dim{opacity:.55}
+.arrow{fill:none;stroke:#4F46E5;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.down{fill:none;stroke:#C5C8FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
+<clipPath id="c"><rect width="838" height="305" rx="14"/></clipPath>
+<g clip-path="url(#c)">
+<rect x="0" y="0" width="838" height="305" rx="0" class="f-hero"/>
+<rect x="28" y="131" width="71" height="60" rx="8" class="f-hitSide"/>
+<rect x="28" y="126" width="71" height="60" rx="8" class="f-hit"/>
+<text x="63.5" y="163" font-size="20" class="f-hitText" font-weight="700" text-anchor="middle">Q</text>
+<rect x="107" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="107" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="142.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">W</text>
+<rect x="186" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="186" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="221.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">E</text>
+<rect x="265" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="265" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="300.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">R</text>
+<rect x="344" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="344" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="379.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">T</text>
+<rect x="423" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="423" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="458.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">Y</text>
+<rect x="502" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="502" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="537.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">U</text>
+<rect x="581" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="581" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="616.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">I</text>
+<rect x="660" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="660" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="695.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">O</text>
+<rect x="739" y="131" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="739" y="126" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="774.5" y="163" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">P</text>
+<rect x="60" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="60" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="95.5" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">A</text>
+<rect x="138.9" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="138.9" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="174.4" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">S</text>
+<rect x="217.9" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="217.9" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="253.4" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">D</text>
+<rect x="296.9" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="296.9" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="332.4" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">F</text>
+<rect x="375.9" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="375.9" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="411.4" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">G</text>
+<rect x="454.9" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="454.9" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="490.4" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">H</text>
+<rect x="534" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="534" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="569.5" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">J</text>
+<rect x="613" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="613" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="648.5" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">K</text>
+<rect x="692" y="204" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="692" y="199" width="71" height="60" rx="8" class="f-heroKey"/>
+<text x="727.5" y="236" font-size="20" class="f-heroSub" font-weight="700" text-anchor="middle">L</text>
+<rect x="91.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="91.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+<rect x="170.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="170.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+<rect x="249.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="249.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+<rect x="328.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="328.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+<rect x="407.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="407.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+<rect x="486.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="486.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+<rect x="565.9" y="277" width="71" height="60" rx="8" class="f-heroKeySide"/>
+<rect x="565.9" y="272" width="71" height="60" rx="8" class="f-heroKey"/>
+</g>
+<text x="28" y="62" font-size="40" class="f-heroText" font-weight="700">まずは1つ、登録してみる。</text>
+<text x="56" y="98" font-size="19" class="f-heroSub" font-weight="600">Windows版をダウンロード</text>
+<path class="down" d="M37 83v11m-5 -5l5 5l5 -5M28 94v5h18v-5"/>
+</svg>

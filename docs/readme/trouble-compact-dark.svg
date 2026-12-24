@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="396" viewBox="0 0 424 396">
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+.f-panel{fill:#1B1D42}.f-line{fill:#3A3D78}.f-surface{fill:#262956}.f-bar{fill:#30346A}.f-soft{fill:#474C8C}.f-text{fill:#F3F4FF}.f-muted{fill:#B7BCE4}.f-key{fill:#30346A}.f-keyLine{fill:#5A5FA6}.f-primary{fill:#5F58EC}.f-onPrimary{fill:#FFFFFF}.f-arrow{fill:#9EA0FF}.f-saved{fill:#16392F}.f-savedLine{fill:#3E9C7D}.f-savedText{fill:#8FE0C4}.f-changed{fill:#322F6E}.f-changedLine{fill:#8886EA}.f-changedText{fill:#D6D4FF}.f-console{fill:#0F1029}.f-consoleText{fill:#E2E3FF}.f-flow{fill:#A3A8D2}.f-hero{fill:#2A2874}.f-heroLine{fill:#4843B4}.f-heroText{fill:#FFFFFF}.f-heroSub{fill:#C5C8FF}.f-heroKey{fill:#4A40BC}.f-heroKeySide{fill:#171837}.f-hit{fill:#F3F4FF}.f-hitText{fill:#26246A}.f-hitSide{fill:#8886EA}.f-deep{fill:#3A33A8}.f-big{fill:#C5C8FF}.f-warn{fill:#3B2A12}.f-warnLine{fill:#B98540}.f-warnText{fill:#FFD9A0}.f-gone{fill:#A3A8D2}
+.text{fill:#F3F4FF}.muted{fill:#B7BCE4}.onPrimary{fill:#FFFFFF}.savedText{fill:#8FE0C4}.changedText{fill:#D6D4FF}.consoleText{fill:#E2E3FF}
+.panel{fill:#1B1D42;stroke:#3A3D78}.win{fill:#262956;stroke:#5A5FA6;stroke-width:1.5}.field{fill:#262956;stroke:#3A3D78}
+.key{fill:#30346A;stroke:#5A5FA6;stroke-width:1.5}.saved{fill:#16392F;stroke:#3E9C7D;stroke-width:1.5}.changed{fill:#322F6E;stroke:#8886EA;stroke-width:1.5}
+.icon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.glyph{fill:none;stroke:#B7BCE4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.warn{fill:#3B2A12;stroke:#B98540;stroke-width:1.5}.gone{fill:none;stroke:#A3A8D2;stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:#2A2874;stroke:#4843B4}
+.plus{fill:none;stroke:#A3A8D2;stroke-width:2;stroke-linecap:round}.tab{fill:#30346A;stroke:#5A5FA6}.group{stroke:#9EA0FF;stroke-width:3;stroke-linecap:round}
+.prompt{fill:none;stroke:#E2E3FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dim{opacity:.55}
+.arrow{fill:none;stroke:#9EA0FF;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#A3A8D2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect x="0" y="7" width="150" height="44" rx="10" class="f-keyLine"/>
+<rect x="0.75" y="0.75" width="148.5" height="42.5" rx="9.5" class="key"/>
+<text x="75" y="28.12" font-size="17" class="text" font-weight="700" text-anchor="middle">対象をテスト</text>
+<path class="flow" d="M10 58v22a10 10 0 0 0 10 10h18m-7 -6l7 6l-7 6"/>
+<text x="48" y="102" font-size="25" class="f-big" font-weight="700">開かない</text>
+<text x="48" y="134" font-size="18" class="text" font-weight="700">起動先を確認</text>
+<circle class="f-arrow" cx="32" cy="159" r="3.5"/>
+<text x="45" y="164" font-size="16" class="text">登録したURLやファイルの場所</text>
+<circle class="f-arrow" cx="32" cy="184" r="3.5"/>
+<text x="45" y="189" font-size="16" class="text">タブグループは、グループ名と、</text>
+<text x="45" y="214" font-size="16" class="text">拡張を有効にしたChromeプロファイル</text>
+<path class="flow" d="M10 58v194a10 10 0 0 0 10 10h18m-7 -6l7 6l-7 6"/>
+<text x="48" y="272" font-size="25" class="f-big" font-weight="700">開く</text>
+<text x="48" y="304" font-size="18" class="text" font-weight="700">キーを確認</text>
+<circle class="f-arrow" cx="32" cy="329" r="3.5"/>
+<text x="45" y="334" font-size="16" class="text">「変更を反映」が済んでいるか</text>
+<circle class="f-arrow" cx="32" cy="354" r="3.5"/>
+<text x="45" y="359" font-size="16" class="text">同じキーを別のアプリなどが使って</text>
+<text x="45" y="384" font-size="16" class="text">いれば、別の文字キーを試す</text>
+<g transform="translate(350 72)">
+<rect class="gone" x="1" y="1" width="72" height="50" rx="8"/>
+<path class="flow" d="M28 17l18 18m0 -18l-18 18"/>
+</g>
+<g transform="translate(350 242)">
+<rect x="0.75" y="0.75" width="72.5" height="50.5" rx="10" class="win"/>
+<path class="f-bar" d="M1.5 18V11a9.5 9.5 0 0 1 9.5-9.5H63a9.5 9.5 0 0 1 9.5 9.5V18Z"/>
+<rect x="12" y="30" width="34" height="7" rx="3.5" class="f-soft"/>
+</g>
+</svg>

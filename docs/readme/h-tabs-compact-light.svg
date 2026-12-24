@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="112" viewBox="0 -24 424 112">
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+.f-panel{fill:#F4F6FA}.f-line{fill:#E3E8F0}.f-surface{fill:#FFFFFF}.f-bar{fill:#F8FAFC}.f-soft{fill:#DDE2EC}.f-text{fill:#172033}.f-muted{fill:#5B6478}.f-key{fill:#FFFFFF}.f-keyLine{fill:#C9D0DC}.f-primary{fill:#4F46E5}.f-onPrimary{fill:#FFFFFF}.f-arrow{fill:#4F46E5}.f-saved{fill:#ECF8F3}.f-savedLine{fill:#A9DCCB}.f-savedText{fill:#126E54}.f-changed{fill:#F0EFFF}.f-changedLine{fill:#C9C5FF}.f-changedText{fill:#4338CA}.f-console{fill:#171837}.f-consoleText{fill:#E2E3FF}.f-flow{fill:#667085}.f-hero{fill:#26246A}.f-heroLine{fill:#26246A}.f-heroText{fill:#FFFFFF}.f-heroSub{fill:#C5C8FF}.f-heroKey{fill:#4034AE}.f-heroKeySide{fill:#171837}.f-hit{fill:#FFFFFF}.f-hitText{fill:#26246A}.f-hitSide{fill:#9EA0FF}.f-deep{fill:#26246A}.f-big{fill:#26246A}.f-warn{fill:#FFF6E6}.f-warnLine{fill:#E3B878}.f-warnText{fill:#7A4100}.f-gone{fill:#667085}
+.text{fill:#172033}.muted{fill:#5B6478}.onPrimary{fill:#FFFFFF}.savedText{fill:#126E54}.changedText{fill:#4338CA}.consoleText{fill:#E2E3FF}
+.panel{fill:#F4F6FA;stroke:#E3E8F0}.win{fill:#FFFFFF;stroke:#C9D0DC;stroke-width:1.5}.field{fill:#FFFFFF;stroke:#E3E8F0}
+.key{fill:#FFFFFF;stroke:#C9D0DC;stroke-width:1.5}.saved{fill:#ECF8F3;stroke:#A9DCCB;stroke-width:1.5}.changed{fill:#F0EFFF;stroke:#C9C5FF;stroke-width:1.5}
+.icon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.glyph{fill:none;stroke:#5B6478;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.warn{fill:#FFF6E6;stroke:#E3B878;stroke-width:1.5}.gone{fill:none;stroke:#667085;stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:#26246A;stroke:#26246A}
+.plus{fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round}.tab{fill:#F8FAFC;stroke:#C9D0DC}.group{stroke:#4F46E5;stroke-width:3;stroke-linecap:round}
+.prompt{fill:none;stroke:#E2E3FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dim{opacity:.55}
+.arrow{fill:none;stroke:#4F46E5;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect x="0" y="6" width="18" height="64" rx="6" class="f-arrow"/>
+<text x="30" y="30" font-size="21" class="text" font-weight="700">Chromeの</text>
+<text x="30" y="59" font-size="21" class="text" font-weight="700">タブグループを使う場合</text>
+<path class="group" d="M1.5 80H422"/>
+</svg>

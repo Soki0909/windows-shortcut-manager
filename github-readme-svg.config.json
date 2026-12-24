@@ -1,0 +1,187 @@
+{
+  "textLinks": false,
+  "assets": "docs/readme",
+  "hide": "docs/readme/hide.svg",
+  "keep": [
+    "shot.png"
+  ],
+  "tiers": [
+    {
+      "id": "narrow",
+      "from": 0,
+      "drawn": 324
+    },
+    {
+      "id": "compact",
+      "from": 400,
+      "drawn": 424
+    },
+    {
+      "id": "mid",
+      "from": 555,
+      "drawn": 620
+    },
+    {
+      "id": "wide",
+      "from": 809,
+      "drawn": 838,
+      "suffix": ""
+    }
+  ],
+  "figures": {
+    "title": {
+      "alt": "Shortcut Manager"
+    },
+    "hero": {
+      "alt": "キーを押すと、すぐ開く。Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される図。設定を反映した後は、アプリを閉じても使えます。"
+    },
+    "download": {
+      "alt": "Windows版インストーラーをダウンロード（v1.0.0、x64）。無料。管理者権限と.NET Runtimeの追加は不要。",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-Setup-win-x64-v1.0.0.exe"
+    },
+    "h-kinds": {
+      "alt": "01 登録できるもの"
+    },
+    "h-start": {
+      "alt": "02 クイックスタート"
+    },
+    "h-trouble": {
+      "alt": "03 キーが反応しないとき"
+    },
+    "h-keep": {
+      "alt": "04 バックアップ・更新・削除"
+    },
+    "h-dev": {
+      "alt": "05 開発・ライセンス"
+    },
+    "h-install": {
+      "alt": "1. インストールする"
+    },
+    "h-web": {
+      "alt": "2. Webサイトを1件登録する"
+    },
+    "h-tabs": {
+      "alt": "Chromeのタブグループを使う場合"
+    },
+    "toc-kinds": {
+      "alt": "01 登録できるもの",
+      "href": "#登録できるもの"
+    },
+    "toc-start": {
+      "alt": "02 クイックスタート",
+      "href": "#クイックスタート"
+    },
+    "toc-trouble": {
+      "alt": "03 キーが反応しないとき",
+      "href": "#キーが反応しないとき"
+    },
+    "toc-keep": {
+      "alt": "04 バックアップ・更新・削除",
+      "href": "#バックアップ更新削除"
+    },
+    "toc-dev": {
+      "alt": "05 開発・ライセンス",
+      "href": "#開発ライセンス"
+    },
+    "link-releases": {
+      "alt": "GitHubの配布ページ（ファイル一覧とSHA-256）",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.0"
+    },
+    "link-guide": {
+      "alt": "画像付きの使い方（インストールから登録まで）",
+      "href": "docs/quickstart/README.md"
+    },
+    "link-matrix": {
+      "alt": "対応環境と検証状況（Windowsの版ごとの確認）",
+      "href": "docs/verification/ENVIRONMENT_MATRIX.md"
+    },
+    "link-guide-web": {
+      "alt": "登録画面を見ながら進める（画像付きの使い方）",
+      "href": "docs/quickstart/README.md"
+    },
+    "link-bridge": {
+      "alt": "Tab Bridgeをダウンロード（ZIP・v1.0.0）",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-TabBridge-v1.0.0.zip"
+    },
+    "link-issues": {
+      "alt": "不具合を報告する（GitHub Issues）",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/issues"
+    },
+    "link-notes": {
+      "alt": "リリースノート（更新前や旧版に戻す手順）",
+      "href": "docs/releases/v1.0.0.md"
+    },
+    "link-extension": {
+      "alt": "拡張の更新手順（Tab Bridgeの更新）",
+      "href": "docs/verification/EXTENSION_UPDATE.md"
+    },
+    "link-privacy": {
+      "alt": "プライバシーポリシー（保存する項目と削除方法）",
+      "href": "PRIVACY.md"
+    },
+    "kinds": {
+      "alt": "割り当ての例。Webサイト（Qキー）: 指定したページを既定のブラウザーで開きます。Windowsアプリ（Aキー）: 指定したアプリを起動します。BAT・CMDファイル（Bキー）: 指定したファイルを元の場所から実行します。Chromeのタブグループ（Gキー）: Chromeで開いているグループを展開・折りたたみします。別途、Tab Bridge拡張が必要です。"
+    },
+    "install": {
+      "alt": "GitHubの配布ページのAssetsからインストーラーをダウンロードして実行し、終わったらスタートメニューから「Shortcut Manager」を開く。"
+    },
+    "unsigned": {
+      "alt": "注意。未署名のため、SmartScreenの警告が出ることがあります。"
+    },
+    "step-1": {
+      "alt": "手順1。初回ガイドの「Webサイトを1件登録」の画面で「Webサイトを追加」を押す。"
+    },
+    "step-2": {
+      "alt": "手順2。名前に「サンプル」、URLにhttps://example.com/、キーにQを入れ、「候補に保存」を押す。"
+    },
+    "step-3": {
+      "alt": "手順3。「対象をテスト」でページが開き、「変更を反映」でキーが保存済みになる。"
+    },
+    "step-4": {
+      "alt": "手順4。アプリを閉じてCtrl+Alt+Qを押すと、ページが開く。"
+    },
+    "screen": {
+      "alt": "Shortcut Managerの一覧画面。サンプルのWebサイトにCtrl+Alt+Qが割り当てられています。"
+    },
+    "bridge": {
+      "alt": "Tab Bridgeの準備。1、ZIPを今後も使うフォルダーに展開する。2、そのフォルダーをChromeに読み込む。3、Tab Bridgeの「IDをコピー」で得たIDを、Shortcut Managerの「拡張機能ID」へ貼り付ける。4、Chromeのタブグループと同じグループ名を、Shortcut Managerで空いているキーに登録する。"
+    },
+    "trouble": {
+      "alt": "まず「対象をテスト」を押す。テストでも開かない場合は、登録したURLやファイルの場所を確認する。Chromeタブグループの場合は、グループ名と拡張を有効にしたChromeプロファイルも確認する。テストでは開く場合は、「変更を反映」が済んでいるか確認する。同じキーを別のショートカットやアプリが使っている場合は、別の文字キーを試す。"
+    },
+    "keep": {
+      "alt": "反映する: 変更を反映するときに、保存済み設定と管理ショートカットなどを自動でバックアップし、「確認と復旧」から復元できる。更新する: 更新版のインストーラーを実行すると、設定とバックアップを引き継ぐ。削除する: 本体は消える。設定、バックアップ、登録済みのショートカットキーは残る。"
+    },
+    "local": {
+      "alt": "設定もログも、PCの中だけ。テレメトリの送信やクラウド同期はありません。"
+    },
+    "dev-contributing": {
+      "alt": "開発への参加: 開発環境の準備と変更の送り方",
+      "href": "CONTRIBUTING.md"
+    },
+    "dev-verification": {
+      "alt": "検証記録: 動作の確認結果",
+      "href": "docs/verification/VERIFICATION.md"
+    },
+    "dev-release": {
+      "alt": "リリースワークフロー: 配布ビルドの手順",
+      "href": ".github/workflows/release.yml"
+    },
+    "dev-security": {
+      "alt": "セキュリティポリシー: 脆弱性の報告先",
+      "href": "SECURITY.md"
+    },
+    "dev-license": {
+      "alt": "MIT License: ソースコードのライセンス",
+      "href": "LICENSE"
+    },
+    "dev-notices": {
+      "alt": "第三者ライセンス表記: 同梱するランタイムや素材",
+      "href": "THIRD-PARTY-NOTICES.md"
+    },
+    "closing": {
+      "alt": "まずは1つ、登録してみる。Windows版をダウンロード",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.0/ShortcutManager-Setup-win-x64-v1.0.0.exe"
+    }
+  }
+}
