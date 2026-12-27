@@ -42,7 +42,7 @@ ${mark}`);
 }
 
 // ---- kinds: what can be registered, and what its key does ----------------------------------
-const KINDS = [
+export const KINDS = [
   { key: "Q", name: "Webサイト", desc: ["指定したページを", "既定のブラウザーで", "開きます。"], scene: (w, h) => w < 180 ? `${windowFrame(0, 0, w, h, 28)}
 ${rect(10, 7, w - 20, 15, 5, "field")}
 ${rect(12, 40, w * 0.45, 8, 4, "f-soft")}
@@ -120,7 +120,7 @@ ${lines(52, small ? 32 : 35, s, small ? 17 : 18.5, 25, { b: true, c: "f-warnText
 }
 
 // ---- the four registration steps, with the app's own controls ------------------------------
-const STEPS = [
+export const STEPS = [
   { t: "ガイドを開く", h: 104, scene: (w) => `${rect(0.75, 0.75, w - 1.5, 102.5, 10, "win")}
 ${text(18, 36, "Webサイトを1件登録", 16, B)}
 ${button(18, 54, 148, "Webサイトを追加")}
@@ -229,7 +229,7 @@ ${num(x1 + w + g2 / 2 - 15, 126, "4")}
 }
 
 // ---- trouble: one test, two ways to go -----------------------------------------------------
-const WAYS = [
+export const WAYS = [
   { big: "開かない", say: "起動先を確認", list: ["登録したURLやファイルの場所", "タブグループは、グループ名と、", "拡張を有効にしたChromeプロファイル"] },
   { big: "開く", say: "キーを確認", list: ["「変更を反映」が済んでいるか", "同じキーを別のアプリなどが使って", "いれば、別の文字キーを試す"] },
 ];

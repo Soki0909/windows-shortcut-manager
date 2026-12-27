@@ -36,6 +36,7 @@
 - [ ] 準備チェックと実際の公開/製品更新結果を区別したレポートを作成。
 - [ ] 公開物のSHA・version・構造と、main/tag/CI/Releaseの一致を確認。
 - [ ] 所有者PCの更新結果/残る手動確認/外部前提を明記。
+- [ ] `README.md`と`README-text.md`を公開版の番号へ更新。`docs/readme/sections.mjs`の`VERSION`と`README.md`の本文を直し、`node docs/readme/build.mjs`、github-readme-svgスキルの`picture.mjs rebuild`と`check`の順に実行する。`README-text.md`は`build.mjs`が生成し、本文に別の版番号が残っていればエラーになる。
 - [ ] レポートに個人データを含めていないことを確認。
 - [ ] 索引、実装計画、VERIFICATION、ロードマップチェックを同期。
 - [ ] 最終的な更新結果のコミットがmainへ反映済みであることを確認。
