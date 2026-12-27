@@ -128,7 +128,7 @@ const FIGURES = {
   ...each(["install", "web", "tabs"], (n) => `h-${n}`, (n) => head((W, t) => minor(n, W, t), minorAlt(n))),
   ...each(SECTIONS, (s) => `toc-${s.id}`, (s) => [(W, t) => tocRow(s, W, t), { alt: `${s.no} ${s.name}`, href: `#${{ kinds: "登録できるもの", start: "クイックスタート", trouble: "キーが反応しないとき", keep: "バックアップ更新削除", dev: "開発ライセンス" }[s.id]}` }]),
   ...each(Object.entries(LINKS), ([id]) => `link-${id}`, ([, [label, note, href, icon]]) => [(W, t) => S.linkButton({ label, note, icon }, W, t), { alt: `${label}（${note}）`, href }]),
-  "link-text": [(W, t) => S.textLink("文字だけのREADME", W, t), { alt: "文字だけのREADME", href: "README-text.md" }],
+  "link-text": [(W, t) => S.textLink("README-text.md", W, t), { alt: "README-text.md", href: "README-text.md" }],
   kinds: [S.kinds, { alt: S.kindsAlt }],
   install: [S.install, { alt: "GitHubの配布ページのAssetsからインストーラーをダウンロードして実行し、終わったらスタートメニューから「Shortcut Manager」を開く。" }],
   unsigned: [S.unsigned, { alt: "注意。未署名のため、SmartScreenの警告が出ることがあります。" }],

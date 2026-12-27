@@ -12,7 +12,7 @@ Windows標準のショートカット機能を使うため、設定を反映し�
 - [GitHubの配布ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1)（ファイル一覧とSHA-256）
 - [画像付きの使い方](docs/quickstart/README.md)（インストールから登録まで）
 
-[図のあるREADME](README.md)
+[README.md](README.md)
 
 1. [登録できるもの](#登録できるもの)
 2. [クイックスタート](#クイックスタート)

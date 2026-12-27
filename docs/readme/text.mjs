@@ -7,7 +7,7 @@ import { KINDS, STEPS, STEP_ALT, VERSION, WAYS } from "./sections.mjs";
 const FORMS = {
   title: (f) => `# ${f.alt}`,
   hero: (f) => `**${f.head}** ${f.story}。${f.sub}`,
-  "link-text": () => "[図のあるREADME](README.md)",
+  "link-text": () => "[README.md](README.md)",
   kinds: () => ["| キーの例 | 開くもの | 動作 |", "| --- | --- | --- |",
     ...KINDS.map((k) => `| \`${k.key}\` | ${k.name} | ${k.desc.join("")}${k.need ? `${k.need}です。` : ""} |`)].join("\n"),
   unsigned: (f) => `**${f.alt}**`,

@@ -13,6 +13,6 @@ svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetic
 .arrow{fill:none;stroke:#4F46E5;stroke-linecap:round;stroke-linejoin:round}
 .flow{fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<text x="2" y="22" font-size="15" class="muted">文字だけのREADME</text>
-<g class="arrow " stroke-width="2.5"><path pathLength="1" class="shaft" d="M141 21L151 11"/><path class="head" d="M145.2 11H151V16.8"/></g>
+<text x="2" y="22" font-size="15" class="muted">README-text.md</text>
+<g class="arrow " stroke-width="2.5"><path pathLength="1" class="shaft" d="M124 21L134 11"/><path class="head" d="M128.2 11H134V16.8"/></g>
 </svg>
