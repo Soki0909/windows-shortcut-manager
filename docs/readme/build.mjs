@@ -1,5 +1,6 @@
 // README figures. Run from the repository root:  node docs/readme/build.mjs
-// Writes docs/readme/*.svg and the alt text in github-readme-svg.config.json. Do not edit the SVGs.
+// Writes docs/readme/*.svg, the alt text in github-readme-svg.config.json and README-text.md (the README
+// without images, from README.md and the data here). Do not edit these by hand.
 //
 // Where the look comes from
 //   colours   src/ShortcutManager.Windows/Diagnostics/ThemePalette.cs (light); the dark set is
@@ -9,7 +10,7 @@
 //   type      the reader's UI font, as in the app (Segoe UI on Windows); no font is embedded
 // Colour meaning: indigo = the key being pressed / the primary button, lavender = not applied yet,
 // green = saved. The same meanings as in the app.
-// Files: kit.mjs (theme, keys, windows), headings.mjs, sections.mjs, this file (hero, screen, output).
+// Files: kit.mjs (theme, keys, windows), headings.mjs, sections.mjs, text.mjs (README-text.md), this file (hero, screen, output).
 // Drawn headings have no name in GitHub's outline, so the README keeps an <a id> with the old anchor
 // in each of them and a drawn contents list near its top.
 import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -18,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { SECTIONS, major, majorAlt, minor, minorAlt, title, tocRow } from "./headings.mjs";
 import { THEMES, browser, captionButtons, keycap, lines, rect, rise, spaced, svg, text, windowFrame } from "./kit.mjs";
 import * as S from "./sections.mjs";
+import { readmeText } from "./text.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, "..", "..");
@@ -59,6 +61,7 @@ ${bars}
 };
 const HEAD = "キーを押すと、すぐ開く。";
 const SUB = ["設定を反映した後は、", "アプリを閉じても使えます。"];
+const STORY = "Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される";
 const heroCss = (t) => `.arrow{stroke:${t.heroText}}.plus{fill:none;stroke:${t.heroSub};stroke-width:2;stroke-linecap:round}
 ${heroMotion()}`;
 function hero(W, theme) {
@@ -119,12 +122,13 @@ const head = (draw, alt) => [draw, { alt }];
 const each = (list, name, make) => Object.fromEntries(list.map((v, i) => [name(v, i), make(v, i)]));
 const FIGURES = {
   title: head(title, "Shortcut Manager"),
-  hero: [hero, { alt: `${HEAD}Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される図。${SUB.join("")}` }],
+  hero: [hero, { alt: `${HEAD}${STORY}図。${SUB.join("")}` }],
   download: [S.download, { alt: `Windows版インストーラーをダウンロード（${V}、x64）。無料。管理者権限と.NET Runtimeの追加は不要。`, href: SETUP }],
   ...each(["kinds", "start", "trouble", "keep", "dev"], (n) => `h-${n}`, (n) => head((W, t) => major(n, W, t), majorAlt(n))),
   ...each(["install", "web", "tabs"], (n) => `h-${n}`, (n) => head((W, t) => minor(n, W, t), minorAlt(n))),
   ...each(SECTIONS, (s) => `toc-${s.id}`, (s) => [(W, t) => tocRow(s, W, t), { alt: `${s.no} ${s.name}`, href: `#${{ kinds: "登録できるもの", start: "クイックスタート", trouble: "キーが反応しないとき", keep: "バックアップ更新削除", dev: "開発ライセンス" }[s.id]}` }]),
   ...each(Object.entries(LINKS), ([id]) => `link-${id}`, ([, [label, note, href, icon]]) => [(W, t) => S.linkButton({ label, note, icon }, W, t), { alt: `${label}（${note}）`, href }]),
+  "link-text": [(W, t) => S.textLink("文字だけのREADME", W, t), { alt: "文字だけのREADME", href: "README-text.md" }],
   kinds: [S.kinds, { alt: S.kindsAlt }],
   install: [S.install, { alt: "GitHubの配布ページのAssetsからインストーラーをダウンロードして実行し、終わったらスタートメニューから「Shortcut Manager」を開く。" }],
   unsigned: [S.unsigned, { alt: "注意。未署名のため、SmartScreenの警告が出ることがあります。" }],
@@ -167,4 +171,7 @@ const config = {
   figures: Object.fromEntries(Object.entries(FIGURES).map(([n, [, o]]) => [n, o])),
 };
 writeFileSync(join(repo, "github-readme-svg.config.json"), (JSON.stringify(config, null, 2) + "\n").replace(/\n/g, "\r\n"));
+const parts = { hero: { head: HEAD, story: STORY, sub: SUB.join("") } }; // not in the config
+const figures = Object.fromEntries(Object.entries(config.figures).map(([n, o]) => [n, { ...o, ...parts[n] }]));
+writeFileSync(join(repo, "README-text.md"), readmeText(readFileSync(join(repo, "README.md"), "utf8"), figures).replace(/\n/g, "\r\n"));
 if (contrast()) process.exitCode = 1;
