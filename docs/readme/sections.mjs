@@ -41,12 +41,6 @@ ${row ? text(kw + 26, y + 6, note, wide ? 16 : 15, M) : text(18, 52, note, 14.5,
 ${mark}`);
 }
 
-/** The quiet link to README-text.md: small and without a key, so that it does not compete with the buttons. */
-export function textLink(label, W, theme) {
-  return svg(W, 34, theme, `${text(2, 22, label, 15, M)}
-${rise(12 + [...label].reduce((w, c) => w + (c < "\x7f" ? 8 : 15), 0), 11, 10, 2.5)}`);
-}
-
 // ---- kinds: what can be registered, and what its key does ----------------------------------
 export const KINDS = [
   { key: "Q", name: "Webサイト", desc: ["指定したページを", "既定のブラウザーで", "開きます。"], scene: (w, h) => w < 180 ? `${windowFrame(0, 0, w, h, 28)}

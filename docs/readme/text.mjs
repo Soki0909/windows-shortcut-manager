@@ -5,9 +5,8 @@ import { KINDS, STEPS, STEP_ALT, VERSION, WAYS } from "./sections.mjs";
 
 // The alt text is one paragraph; these figures read better in another form.
 const FORMS = {
-  title: (f) => `# ${f.alt}`,
+  title: (f) => `# ${f.alt}\n\n[README.md](README.md)`,
   hero: (f) => `**${f.head}** ${f.story}。${f.sub}`,
-  "link-text": () => "[README.md](README.md)",
   kinds: () => ["| キーの例 | 開くもの | 動作 |", "| --- | --- | --- |",
     ...KINDS.map((k) => `| \`${k.key}\` | ${k.name} | ${k.desc.join("")}${k.need ? `${k.need}です。` : ""} |`)].join("\n"),
   unsigned: (f) => `**${f.alt}**`,

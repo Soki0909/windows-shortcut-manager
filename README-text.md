@@ -1,6 +1,8 @@
 <!-- docs/readme/build.mjs がREADME.mdから生成します。直接編集しないでください。 -->
 # Shortcut Manager
 
+[README.md](README.md)
+
 よく使うWebサイトやアプリを、Windowsのショートカットキーですぐに開ける無料のツールです。たとえば、毎日見るページを `Ctrl+Alt+Q` に登録しておけば、キーを押すだけで既定のブラウザーで開けます。
 
 **キーを押すと、すぐ開く。** Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いて`https://example.com/`の「サンプル」ページが表示される。設定を反映した後は、アプリを閉じても使えます。
@@ -11,8 +13,6 @@ Windows標準のショートカット機能を使うため、設定を反映し�
 
 - [GitHubの配布ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1)（ファイル一覧とSHA-256）
 - [画像付きの使い方](docs/quickstart/README.md)（インストールから登録まで）
-
-[README.md](README.md)
 
 1. [登録できるもの](#登録できるもの)
 2. [クイックスタート](#クイックスタート)
