@@ -8,8 +8,13 @@
 //   shapes    key tile (radius 8), card (14), status colours: MainWindow.xaml, App.xaml
 //   motif     the logo: a thick key and one arrow rising to the upper right
 //   type      the reader's UI font, as in the app (Segoe UI on Windows); no font is embedded
-// Colour meaning: indigo = the key being pressed / the primary button, lavender = not applied yet,
-// green = saved. The same meanings as in the app.
+// Colour meaning: indigo = a key / the primary button, white key = the one to press, green = saved.
+// Rules of the owner, for every figure in both themes:
+//   - Never a pale fill, an edge and text of one hue (pale green + green edge + green text, and the same
+//     in yellow, purple, red...). Text on a fill or inside an edge is white or near black, nothing else.
+//   - Every key looks like the hero's: keycap() on the hero panel, pageKey() elsewhere.
+//   - No grey line beside or under a title or button that explains it a little more. If the reader needs
+//     it, it belongs in the title itself; otherwise leave it out.
 // Files: kit.mjs (theme, keys, windows), headings.mjs, sections.mjs, text.mjs (README-text.md), this file (hero, screen, output).
 // Drawn headings have no name in GitHub's outline, so the README keeps an <a id> with the old anchor
 // in each of them and a drawn contents list near its top.
@@ -17,7 +22,7 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SECTIONS, major, majorAlt, minor, minorAlt, title, tocRow } from "./headings.mjs";
-import { THEMES, browser, captionButtons, keycap, lines, rect, rise, spaced, svg, text, windowFrame } from "./kit.mjs";
+import { THEMES, browser, captionButtons, keycap, rect, rise, spaced, svg, text, windowFrame } from "./kit.mjs";
 import * as S from "./sections.mjs";
 import { readmeText } from "./text.mjs";
 
@@ -60,30 +65,27 @@ ${bars}
 </g>`;
 };
 const HEAD = "キーを押すと、すぐ開く。";
-const SUB = ["設定を反映した後は、", "アプリを閉じても使えます。"];
 const STORY = "Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される";
 const heroCss = (t) => `.arrow{stroke:${t.heroText}}.plus{fill:none;stroke:${t.heroSub};stroke-width:2;stroke-linecap:round}
 ${heroMotion()}`;
 function hero(W, theme) {
   const css = heroCss(THEMES[theme]);
-  const h1 = { b: true, c: "f-heroText" }, sub = { c: "f-heroSub" };
+  const h1 = { b: true, c: "f-heroText" };
   if (W >= 620) {
     const wide = W >= 800, H = wide ? 278 : 262, top = 28;
     const pw = wide ? 356 : 236, px = W - pw - (wide ? 32 : 20), x = wide ? 36 : 24;
     return svg(W, H, theme, `${rect(0.5, top + 0.5, W - 1, H - top - 1, 14, "heroPanel")}
-${text(x, top + (wide ? 60 : 52), HEAD, wide ? 32 : 26, h1)}
-${wide ? text(x, top + 93, SUB.join(""), 16, sub) : lines(x, top + 80, SUB, 14.5, 22, sub)}
-${keys(x, wide ? 170 : 170, wide ? 1 : 0.86, wide ? 26 : 20)}
-${wide ? rise(354, 172, 52, 13) : rise(284, 178, 36, 10)}
+${text(x, top + (wide ? 78 : 72), HEAD, wide ? 32 : 26, h1)}
+${keys(x, wide ? 148 : 144, wide ? 1 : 0.86, wide ? 26 : 20)}
+${wide ? rise(354, 150, 52, 13) : rise(284, 152, 36, 10)}
 ${page(px, 4, pw, wide ? 244 : 228)}`, css);
   }
-  const n = W < 400, H = 356, x = n ? 18 : 24, pw = n ? 256 : 330;
+  const n = W < 400, H = n ? 318 : 330, x = n ? 18 : 24, pw = n ? 256 : 330;
   return svg(W, H, theme, `${rect(0.5, 0.5, W - 1, H - 25, 14, "heroPanel")}
 ${text(x, 46, HEAD, n ? 24 : 27, h1)}
-${n ? lines(x, 74, SUB, 15, 22, sub) : text(x, 76, SUB.join(""), 15, sub)}
-${keys(x, n ? 118 : 106, 0.86, 18)}
-${rise(n ? W - 60 : 284, n ? 128 : 116, 36, 10)}
-${page(W - pw - (n ? 14 : 24), n ? 200 : 188, pw, n ? 156 : 168)}`, css);
+${keys(x, 80, 0.86, 18)}
+${rise(n ? W - 60 : 284, 90, 36, 10)}
+${page(W - pw - (n ? 14 : 24), 162, pw, n ? 156 : 168)}`, css);
 }
 
 // ---- screen: the real app, in a plain window frame -----------------------------------------
@@ -107,37 +109,36 @@ const REPO = "https://github.com/Soki0909/windows-shortcut-manager", V = `v${S.V
 const SETUP = `${REPO}/releases/download/${V}/ShortcutManager-Setup-win-x64-${V}.exe`;
 // The page has no text links: each one is a button here, or a row of the contents or of S.DEV.
 const LINKS = {
-  releases: ["GitHubの配布ページ", "ファイル一覧とSHA-256", `${REPO}/releases/tag/${V}`],
-  guide: ["画像付きの使い方", "インストールから登録まで", "docs/quickstart/README.md"],
-  matrix: ["対応環境と検証状況", "Windowsの版ごとの確認", "docs/verification/ENVIRONMENT_MATRIX.md"],
-  "guide-web": ["登録画面を見ながら進める", "画像付きの使い方", "docs/quickstart/README.md"],
-  bridge: ["Tab Bridgeをダウンロード", `ZIP・${V}`, `${REPO}/releases/download/${V}/ShortcutManager-TabBridge-${V}.zip`, "save"],
-  issues: ["不具合を報告する", "GitHub Issues", `${REPO}/issues`],
-  notes: ["リリースノート", "更新前や旧版に戻す手順", `docs/releases/${V}.md`],
-  extension: ["拡張の更新手順", "Tab Bridgeの更新", "docs/verification/EXTENSION_UPDATE.md"],
-  privacy: ["プライバシーポリシー", "保存する項目と削除方法", "PRIVACY.md"],
+  releases: ["GitHubの配布ページ", `${REPO}/releases/tag/${V}`],
+  guide: ["画像付きの使い方", "docs/quickstart/README.md"],
+  matrix: ["対応環境と検証状況", "docs/verification/ENVIRONMENT_MATRIX.md"],
+  "guide-web": ["登録画面を見ながら進める", "docs/quickstart/README.md"],
+  bridge: ["Tab Bridgeをダウンロード", `${REPO}/releases/download/${V}/ShortcutManager-TabBridge-${V}.zip`, "save"],
+  issues: ["不具合を報告する", `${REPO}/issues`],
+  notes: ["リリースノート", `docs/releases/${V}.md`],
+  extension: ["拡張の更新手順", "docs/verification/EXTENSION_UPDATE.md"],
+  privacy: ["プライバシーポリシー", "PRIVACY.md"],
 };
 const ALL = [["-narrow", 324], ["-compact", 424], ["-mid", 620], ["", 838]];
 const head = (draw, alt) => [draw, { alt }];
 const each = (list, name, make) => Object.fromEntries(list.map((v, i) => [name(v, i), make(v, i)]));
 const FIGURES = {
   title: head(title, "Shortcut Manager"),
-  hero: [hero, { alt: `${HEAD}${STORY}図。${SUB.join("")}` }],
-  download: [S.download, { alt: `Windows版インストーラーをダウンロード（${V}、x64）。無料。管理者権限と.NET Runtimeの追加は不要。`, href: SETUP }],
+  hero: [hero, { alt: `${HEAD}${STORY}図。` }],
+  download: [S.download, { alt: "Windows版をダウンロード", href: SETUP }],
   ...each(["kinds", "start", "trouble", "keep", "dev"], (n) => `h-${n}`, (n) => head((W, t) => major(n, W, t), majorAlt(n))),
   ...each(["install", "web", "tabs"], (n) => `h-${n}`, (n) => head((W, t) => minor(n, W, t), minorAlt(n))),
   ...each(SECTIONS, (s) => `toc-${s.id}`, (s) => [(W, t) => tocRow(s, W, t), { alt: `${s.no} ${s.name}`, href: `#${{ kinds: "登録できるもの", start: "クイックスタート", trouble: "キーが反応しないとき", keep: "バックアップ更新削除", dev: "開発ライセンス" }[s.id]}` }]),
-  ...each(Object.entries(LINKS), ([id]) => `link-${id}`, ([, [label, note, href, icon]]) => [(W, t) => S.linkButton({ label, note, icon }, W, t), { alt: `${label}（${note}）`, href }]),
+  ...each(Object.entries(LINKS), ([id]) => `link-${id}`, ([, [label, href, icon]]) => [(W, t) => S.linkButton({ label, icon }, W, t), { alt: label, href }]),
   kinds: [S.kinds, { alt: S.kindsAlt }],
   install: [S.install, { alt: "GitHubの配布ページのAssetsからインストーラーをダウンロードして実行し、終わったらスタートメニューから「Shortcut Manager」を開く。" }],
-  unsigned: [S.unsigned, { alt: "注意。未署名のため、SmartScreenの警告が出ることがあります。" }],
   ...each(S.STEP_ALT, (_, i) => `step-${i + 1}`, (alt, i) => [(W, t) => S.step(i, W, t), { alt }]),
   screen: [screen, { alt: "Shortcut Managerの一覧画面。サンプルのWebサイトにCtrl+Alt+Qが割り当てられています。" }],
   bridge: [S.bridge, { alt: S.bridgeAlt }],
   trouble: [S.trouble, { alt: S.troubleAlt }],
   keep: [S.keep, { alt: S.keepAlt }],
-  local: [S.local, { alt: "設定もログも、PCの中だけ。テレメトリの送信やクラウド同期はありません。" }],
-  ...each(S.DEV, (d) => `dev-${d[0]}`, (d) => [(W, t) => S.devRow(d, W, t), { alt: `${d[1]}: ${d[2]}`, href: d[3] }]),
+  local: [S.local, { alt: "設定もログも、PCの中だけ。" }],
+  ...each(S.DEV, (d) => `dev-${d[0]}`, (d) => [(W, t) => S.devRow(d, W, t), { alt: d[1], href: d[2] }]),
   closing: [(W, t) => spaced(S.closing(W, t), W < 600 ? 72 : 96), { alt: "まずは1つ、登録してみる。Windows版をダウンロード", href: SETUP }],
 };
 
@@ -147,8 +148,8 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 function contrast() {
   // [foreground, what it sits on, minimum]. "page" is every GitHub background of that theme.
   const pairs = [["text", "page", 4.5], ["muted", "page", 4.5], ["flow", "page", 3], ["text", "panel", 4.5], ["muted", "panel", 4.5], ["text", "surface", 4.5], ["text", "bar", 4.5],
-    ["muted", "surface", 4.5], ["muted", "bar", 3], ["text", "key", 4.5], ["muted", "key", 4.5], ["savedText", "saved", 4.5], ["text", "saved", 4.5], ["changedText", "changed", 4.5], ["text", "changed", 4.5],
-    ["onPrimary", "primary", 4.5], ["heroText", "hero", 4.5], ["heroSub", "hero", 4.5], ["heroText", "heroKey", 4.5], ["hitText", "hit", 4.5], ["consoleText", "console", 4.5], ["surface", "arrow", 4.5], ["arrow", "page", 3], ["arrow", "panel", 3], ["big", "page", 4.5], ["warnText", "warn", 4.5], ["changedText", "page", 4.5], ["flow", "surface", 3]];
+    ["muted", "surface", 4.5], ["muted", "bar", 3], ["text", "key", 4.5], ["muted", "key", 4.5], ["onSaved", "saved", 4.5], ["text", "soft", 4.5],
+    ["onPrimary", "primary", 4.5], ["heroText", "hero", 4.5], ["heroSub", "hero", 4.5], ["heroText", "heroKey", 4.5], ["heroSub", "heroKey", 4.5], ["hitText", "hit", 4.5], ["consoleText", "console", 4.5], ["onArrow", "arrow", 4.5], ["arrow", "page", 3], ["arrow", "panel", 3], ["big", "page", 4.5], ["flow", "surface", 3]];
   let bad = 0, low = [99];
   for (const [theme, t] of Object.entries(THEMES)) for (const [f, b, min] of pairs) for (const bg of [].concat(t[b])) {
     const r = ratio(t[f], bg);
@@ -170,7 +171,7 @@ const config = {
   figures: Object.fromEntries(Object.entries(FIGURES).map(([n, [, o]]) => [n, o])),
 };
 writeFileSync(join(repo, "github-readme-svg.config.json"), (JSON.stringify(config, null, 2) + "\n").replace(/\n/g, "\r\n"));
-const parts = { hero: { head: HEAD, story: STORY, sub: SUB.join("") } }; // not in the config
+const parts = { hero: { head: HEAD, story: STORY } }; // not in the config
 const figures = Object.fromEntries(Object.entries(config.figures).map(([n, o]) => [n, { ...o, ...parts[n] }]));
 writeFileSync(join(repo, "README-text.md"), readmeText(readFileSync(join(repo, "README.md"), "utf8"), figures).replace(/\n/g, "\r\n"));
 if (contrast()) process.exitCode = 1;

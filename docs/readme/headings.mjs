@@ -38,7 +38,7 @@ const fourKeys = () => ["Q", "A", "B", "G"].map((k, i) => pageKey(i * 54 + 1, 0,
 // words and the text they introduce. GitHub draws a line under h1 and h2, so these are h3 in the README.
 const LINE = 26, SCENE = 60;
 const divider = (W) => `<path class="divide" d="M0 ${LINE}H${W - 62}"/>
-${[0, 1, 2].map((i) => rect(W - 50 + i * 17, LINE - 7, 14, 14, 4, i < 2 ? "key" : "f-primary")).join("\n")}`;
+${[0, 1, 2].map((i) => rect(W - 50 + i * 17, LINE - 7, 14, 14, 4, i < 2 ? "f-heroKey" : "hitEdge")).join("\n")}`;
 export const SECTIONS = [["kinds", "登録できるもの"], ["start", "クイックスタート"], ["trouble", "キーが反応しないとき"], ["keep", "バックアップ・更新・削除"], ["dev", "開発・ライセンス"]]
   .map(([id, name], i) => ({ id, name, no: `0${i + 1}` }));
 const section = (id) => SECTIONS.find((s) => s.id === id);
@@ -69,7 +69,7 @@ export const minorAlt = (name) => (MINOR[name][0] ? `${MINOR[name][0]}. ` : "") 
 export function minor(name, W, theme) {
   const [n, s] = MINOR[name], small = W < 600;
   const space = 24;
-  if (n) return spaced(svg(W, 60, theme, `${pageKey(0, 6, 42, 42, n, { size: 23, hit: true })}
+  if (n) return spaced(svg(W, 60, theme, `${pageKey(0, 6, 42, 42, n, { size: 23 })}
 ${text(small ? 54 : 58, 36, s, small ? (name === "install" ? 23 : 21) : 25, { b: true })}`), space);
   // the heading is the tab group: a coloured name with its tabs hanging on one line
   const H = small ? 88 : 62, wide = W >= 800, tw = wide ? 92 : 44;

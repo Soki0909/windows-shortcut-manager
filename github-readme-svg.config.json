@@ -33,10 +33,10 @@
       "alt": "Shortcut Manager"
     },
     "hero": {
-      "alt": "キーを押すと、すぐ開く。Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される図。設定を反映した後は、アプリを閉じても使えます。"
+      "alt": "キーを押すと、すぐ開く。Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いてhttps://example.com/の「サンプル」ページが表示される図。"
     },
     "download": {
-      "alt": "Windows版インストーラーをダウンロード（v1.0.1、x64）。無料。管理者権限と.NET Runtimeの追加は不要。",
+      "alt": "Windows版をダウンロード",
       "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-Setup-win-x64-v1.0.1.exe"
     },
     "h-kinds": {
@@ -84,39 +84,39 @@
       "href": "#開発ライセンス"
     },
     "link-releases": {
-      "alt": "GitHubの配布ページ（ファイル一覧とSHA-256）",
+      "alt": "GitHubの配布ページ",
       "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1"
     },
     "link-guide": {
-      "alt": "画像付きの使い方（インストールから登録まで）",
+      "alt": "画像付きの使い方",
       "href": "docs/quickstart/README.md"
     },
     "link-matrix": {
-      "alt": "対応環境と検証状況（Windowsの版ごとの確認）",
+      "alt": "対応環境と検証状況",
       "href": "docs/verification/ENVIRONMENT_MATRIX.md"
     },
     "link-guide-web": {
-      "alt": "登録画面を見ながら進める（画像付きの使い方）",
+      "alt": "登録画面を見ながら進める",
       "href": "docs/quickstart/README.md"
     },
     "link-bridge": {
-      "alt": "Tab Bridgeをダウンロード（ZIP・v1.0.1）",
+      "alt": "Tab Bridgeをダウンロード",
       "href": "https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-TabBridge-v1.0.1.zip"
     },
     "link-issues": {
-      "alt": "不具合を報告する（GitHub Issues）",
+      "alt": "不具合を報告する",
       "href": "https://github.com/Soki0909/windows-shortcut-manager/issues"
     },
     "link-notes": {
-      "alt": "リリースノート（更新前や旧版に戻す手順）",
+      "alt": "リリースノート",
       "href": "docs/releases/v1.0.1.md"
     },
     "link-extension": {
-      "alt": "拡張の更新手順（Tab Bridgeの更新）",
+      "alt": "拡張の更新手順",
       "href": "docs/verification/EXTENSION_UPDATE.md"
     },
     "link-privacy": {
-      "alt": "プライバシーポリシー（保存する項目と削除方法）",
+      "alt": "プライバシーポリシー",
       "href": "PRIVACY.md"
     },
     "kinds": {
@@ -124,9 +124,6 @@
     },
     "install": {
       "alt": "GitHubの配布ページのAssetsからインストーラーをダウンロードして実行し、終わったらスタートメニューから「Shortcut Manager」を開く。"
-    },
-    "unsigned": {
-      "alt": "注意。未署名のため、SmartScreenの警告が出ることがあります。"
     },
     "step-1": {
       "alt": "手順1。初回ガイドの「Webサイトを1件登録」の画面で「Webサイトを追加」を押す。"
@@ -153,30 +150,30 @@
       "alt": "反映する: 変更を反映するときに、保存済み設定と管理ショートカットなどを自動でバックアップし、「確認と復旧」から復元できる。更新する: 更新版のインストーラーを実行すると、設定とバックアップを引き継ぐ。削除する: 本体は消える。設定、バックアップ、登録済みのショートカットキーは残る。"
     },
     "local": {
-      "alt": "設定もログも、PCの中だけ。テレメトリの送信やクラウド同期はありません。"
+      "alt": "設定もログも、PCの中だけ。"
     },
     "dev-contributing": {
-      "alt": "開発への参加: 開発環境の準備と変更の送り方",
+      "alt": "開発への参加",
       "href": "CONTRIBUTING.md"
     },
     "dev-verification": {
-      "alt": "検証記録: 動作の確認結果",
+      "alt": "検証記録",
       "href": "docs/verification/VERIFICATION.md"
     },
     "dev-release": {
-      "alt": "リリースワークフロー: 配布ビルドの手順",
+      "alt": "リリースワークフロー",
       "href": ".github/workflows/release.yml"
     },
     "dev-security": {
-      "alt": "セキュリティポリシー: 脆弱性の報告先",
+      "alt": "セキュリティポリシー",
       "href": "SECURITY.md"
     },
     "dev-license": {
-      "alt": "MIT License: ソースコードのライセンス",
+      "alt": "MIT License",
       "href": "LICENSE"
     },
     "dev-notices": {
-      "alt": "第三者ライセンス表記: 同梱するランタイムや素材",
+      "alt": "第三者ライセンス表記",
       "href": "THIRD-PARTY-NOTICES.md"
     },
     "closing": {

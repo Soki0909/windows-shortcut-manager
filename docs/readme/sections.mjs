@@ -1,7 +1,7 @@
 // The figures below the hero. Each part has the form its content asks for: a grid of windows, wide
 // steps with the app's own controls, a map between two programs, a branching path, rows of what
 // stays and what goes, one plain statement, a keyboard to end on.
-import { THEMES, appIcon, browser, button, captionButtons, chip, keycap, lines, miniPage, pageKey, rect, rise, svg, tabGroup, text, tile, windowFrame } from "./kit.mjs";
+import { THEMES, appIcon, browser, button, captionButtons, chip, keycap, lines, miniPage, pageKey, rect, rise, svg, tabGroup, text, windowFrame } from "./kit.mjs";
 
 const at = (x, y, s) => `<g transform="translate(${x} ${y})">
 ${s}
@@ -20,24 +20,21 @@ export const VERSION = "1.0.1";
 const tray = (x, y) => `<path class="icon" stroke-width="4" d="M${x + 14} ${y}v17m-8 -8l8 8l8 -8M${x} ${y + 18}v6h28v-6"/>`;
 export function download(W, theme) {
   const row = W >= 600, wide = W >= 800, kw = row ? (wide ? 430 : 370) : W, s = wide ? 25 : W < 400 ? 18.5 : 21;
-  const note = [`v${VERSION}（x64）・無料`, "管理者権限も.NETの追加も不要"];
-  return svg(W, row ? 84 : 140, theme, `${rect(0, 10, kw, 72, 14, "f-deep")}
+  return svg(W, 84, theme, `${rect(0, 10, kw, 72, 14, "f-deep")}
 ${rect(0, 1, kw, 72, 14, "f-primary")}
 ${tray(row ? 32 : 22, 25)}
-${text(row ? 82 : 66, 46, "Windows版をダウンロード", s, { b: true, c: "onPrimary" })}
-${row ? lines(kw + 26, 34, note, wide ? 17 : 15, 25, M) : lines(2, 108, note, 15, 22, M)}`);
+${text(row ? 82 : 66, 46, "Windows版をダウンロード", s, { b: true, c: "onPrimary" })}`);
 }
 
 // ---- links: every link of the page is a button (or a row, see dev) ---------------------------
 // The icon says what a press does: an arrow opens a page, a tray downloads a file.
-export function linkButton({ label, note, icon }, W, theme) {
-  const row = W >= 600, wide = W >= 800, kw = row ? (wide ? 430 : 370) : W, h = row ? 50 : 66;
-  const y = 1 + h / 2, ix = kw - (row ? 40 : 42);
+export function linkButton({ label, icon }, W, theme) {
+  const row = W >= 600, wide = W >= 800, kw = row ? (wide ? 430 : 370) : W, h = 50;
+  const y = 1 + h / 2, ix = kw - (row ? 40 : 38);
   const mark = icon === "save" ? `<path class="arrow" stroke-width="3" d="M${ix + 9} ${y - 11}v14m-6 -6l6 6l6 -6M${ix} ${y + 4}v6h18v-6"/>` : rise(ix + 1, y - 8, 16, 4);
   return svg(W, h + 14, theme, `${rect(0, 7, kw, h, 12, "f-keyLine")}
 ${rect(0.75, 1.75, kw - 1.5, h - 1.5, 11.5, "key")}
-${text(row ? 24 : 18, row ? y + 6.5 : 28, label, row ? 18 : 17.5, B)}
-${row ? text(kw + 26, y + 6, note, wide ? 16 : 15, M) : text(18, 52, note, 14.5, M)}
+${text(row ? 24 : 18, y + 6.5, label, row ? 18 : 17.5, B)}
 ${mark}`);
 }
 
@@ -63,22 +60,22 @@ ${captionButtons(w - 12, 14)}
 export const kindsAlt = "割り当ての例。Webサイト（Qキー）: 指定したページを既定のブラウザーで開きます。Windowsアプリ（Aキー）: 指定したアプリを起動します。BAT・CMDファイル（Bキー）: 指定したファイルを元の場所から実行します。Chromeのタブグループ（Gキー）: Chromeで開いているグループを展開・折りたたみします。別途、Tab Bridge拡張が必要です。";
 export function kinds(W, theme) {
   const words = (x, y, k, s, lh) => `${lines(x, y, k.desc, s, lh, M)}
-${k.need ? text(x, y + k.desc.length * lh + 2, k.need, 14, { b: 600, c: "changedText" }) : ""}`;
+${k.need ? text(x, y + k.desc.length * lh + 2, k.need, 14, { b: 600 }) : ""}`;
   if (W < 500) {
     // Phone: one block per key, read as "this key -> this happens".
     const sw = W < 400 ? 128 : 168, pitch = 148;
-    return svg(W, 4 * pitch - 18, theme, KINDS.map((k, i) => at(0, i * pitch, `${tile(0, 0, 40, 40, k.key, "", "saved")}
+    return svg(W, 4 * pitch - 18, theme, KINDS.map((k, i) => at(0, i * pitch, `${pageKey(0, 0, 40, 36, k.key, { size: 19, depth: 5 })}
 ${text(52, 27, k.name, 19, B)}
 ${at(0, 50, k.scene(sw, 74))}
 ${words(sw + 16, 68, k, 15, 22)}`)).join("\n"));
   }
   const wide = W >= 800, gap = wide ? 32 : 24, cw = (W - gap) / 2, sh = wide ? 126 : 100, pitch = wide ? 224 : 244;
   return svg(W, 2 * pitch - (wide ? 34 : 14), theme, KINDS.map((k, i) => at((i % 2) * (cw + gap), Math.floor(i / 2) * pitch, wide
-    ? `${tile(0, 0, 48, 48, k.key, "", "saved")}
+    ? `${pageKey(0, 0, 48, 42, k.key, { size: 22, depth: 6 })}
 ${text(62, 33, k.name, 24, B)}
 ${at(0, 62, k.scene(204, sh))}
 ${words(222, 84, k, 15.5, 25)}`
-    : `${tile(0, 0, 42, 42, k.key, "", "saved")}
+    : `${pageKey(0, 0, 42, 37, k.key, { size: 20, depth: 5 })}
 ${text(54, 28, k.name, 20, B)}
 ${at(0, 54, k.scene(cw, sh))}
 ${words(0, 178, k.desc.length > 2 ? { ...k, desc: [k.desc[0] + k.desc[1], k.desc[2]] } : k, 14.5, 22)}`)).join("\n"));
@@ -93,7 +90,7 @@ ${text(56, 92, "Setup … .exe", 15)}
 ${pointer(w - 52, 82)}`;
 const startMenu = (w) => `${rect(0.75, 0.75, w - 1.5, 124.5, 10, "win")}
 ${[0, 1, 2, 3].map((i) => rect(Math.round(18 + (i * (w - 24)) / 4), 16, Math.round((w - 24) / 4 - 12), 26, 6, "f-soft")).join("\n")}
-${rect(12, 58, w - 24, 52, 10, "changed")}
+${rect(12, 58, w - 24, 52, 10, "f-soft")}
 ${appIcon(26, 67, 34)}
 ${text(74, 90, "Shortcut Manager", 16.5, B)}
 ${pointer(w - 44, 82)}`;
@@ -111,12 +108,6 @@ ${text(w + g, 20, cap[1], 19, B)}
 ${at(0, 36, assets(w))}
 ${flowR(w + 12, 99, g - 24)}
 ${at(w + g, 36, startMenu(w))}`, css);
-}
-export function unsigned(W, theme) {
-  const small = W < 500, s = small ? ["未署名のため、", "警告が出ることがあります"] : ["未署名のため、SmartScreenの警告が出ることがあります"], H = small ? 74 : 56;
-  return svg(W, H, theme, `${rect(0.75, 0.75, W - 1.5, H - 1.5, 8, "warn")}
-${text(24, H / 2 + 11, "!", 32, { b: true, c: "f-warnText" })}
-${lines(52, small ? 32 : 35, s, small ? 17 : 18.5, 25, { b: true, c: "f-warnText" })}`);
 }
 
 // ---- the four registration steps, with the app's own controls ------------------------------
@@ -139,7 +130,7 @@ ${at(w - 94, 0, `${windowFrame(0, 0, 94, 54, 18)}
 ${rect(12, 30, 44, 7, 3.5, "f-soft")}`)}
 ${button(0, 76, 118, "変更を反映")}
 ${flowR(128, 91, w - 128 - 104)}
-${chip(w - 94, 75, 94, "保存済み", "saved")}` },
+${chip(w - 94, 75, 94, "保存済み", true)}` },
   { t: "閉じて、押す", h: 92, hot: true, scene: (w) => {
     const y = 20, plus = (x) => `<path class="plus" d="M${x - 4} ${y + 21}h8M${x} ${y + 17}v8"/>`, pw = w > 330 ? 126 : w > 300 ? 62 : 60;
     return `${keycap(0, y, 54, 44, "Ctrl", { size: 16, depth: 6 })}
@@ -159,7 +150,7 @@ export const STEP_ALT = [
 ];
 export function step(i, W, theme) {
   const t = THEMES[theme], s = STEPS[i], css = `${pointerCss(t)}${s.hot ? `.arrow,.plus{stroke:${t.heroText}}` : ""}`;
-  const num = { b: true, c: s.hot ? "f-heroText" : "f-arrow" }, head = { b: true, c: s.hot ? "f-heroText" : "text" };
+  const num = { b: true, c: s.hot ? "f-heroText" : "text" }, head = { b: true, c: s.hot ? "f-heroText" : "text" };
   const box = (H) => rect(0.5, 0.5, W - 1, H - 1, 14, s.hot ? "heroPanel" : "panel");
   if (W < 500) {
     const p = 18, H = 60 + s.h + 18;
@@ -176,15 +167,15 @@ ${at(W - sw - p, 20, s.scene(sw))}`, css);
 }
 
 // ---- Tab Bridge: what is carried between Chrome and Shortcut Manager -----------------------
-const num = (x, y, n) => pageKey(x, y, 30, 27, n, { size: 16, depth: 4, hit: true });
-const folder = (w) => `<path class="changed" d="M1 8a6 6 0 0 1 6 -6h${w * 0.3}l8 9h${w * 0.7 - 22}a6 6 0 0 1 6 6v${w * 0.5}a6 6 0 0 1 -6 6H7a6 6 0 0 1 -6 -6z"/>`;
+const num = (x, y, n) => pageKey(x, y, 30, 27, n, { size: 16, depth: 4 });
+const folder = (w) => `<path class="f-soft" d="M1 8a6 6 0 0 1 6 -6h${w * 0.3}l8 9h${w * 0.7 - 22}a6 6 0 0 1 6 6v${w * 0.5}a6 6 0 0 1 -6 6H7a6 6 0 0 1 -6 -6z"/>`;
 const inChrome = (w) => `${windowFrame(0, 0, w, 164, 30)}
 ${text(14, 21, "Chrome", 14.5, B)}
 ${captionButtons(w - 12, 15)}
 ${text(14, 66, "Tab Bridge", 14.5, B)}
 ${button(w - 14 - 96, 46, 96, "IDをコピー")}
 ${rect(14, 100, w - 28, 34, 6, "f-arrow")}
-${text(w / 2, 123, "グループ名", 15, { b: true, a: "middle", c: "f-surface" })}
+${text(w / 2, 123, "グループ名", 15, { b: true, a: "middle", c: "f-onArrow" })}
 <path class="group" d="M15.5 142H${w - 16}"/>`;
 const inApp = (w) => `${windowFrame(0, 0, w, 164, 30)}
 ${appIcon(10, 6, 18)}
@@ -192,7 +183,7 @@ ${text(35, 21, "Shortcut Manager", 14.5, B)}
 ${w > 220 ? captionButtons(w - 12, 15) : ""}
 ${text(14, 66, "拡張機能ID", 14.5)}
 ${field(98, 46, w - 112, "")}
-${tile(14, 98, 40, 40, "G", "", "changed")}
+${pageKey(14, 99, 40, 34, "G", { size: 18, depth: 5 })}
 ${field(62, 103, w - 76, "グループ名")}`;
 export const bridgeAlt = "Tab Bridgeの準備。1、ZIPを今後も使うフォルダーに展開する。2、そのフォルダーをChromeに読み込む。3、Tab Bridgeの「IDをコピー」で得たIDを、Shortcut Managerの「拡張機能ID」へ貼り付ける。4、Chromeのタブグループと同じグループ名を、Shortcut Managerで空いているキーに登録する。";
 export function bridge(W, theme) {
@@ -280,7 +271,7 @@ const flowChips = (x, y, items, gap) => {
 ${text(X + w / 2, cy + 20, s, 14, { a: "middle", c: "muted" })}`;
     if (st === "button") return button(X, cy, w, s);
     if (st === "arrow") return flowR(X, cy + 15, w);
-    return chip(X, cy, w, s, "saved");
+    return chip(X, cy, w, s);
   }).filter(Boolean).join("\n");
 };
 export function keep(W, theme) {
@@ -304,32 +295,29 @@ export function local(W, theme) {
   const t = THEMES[theme], css = `.screenframe{fill:${t.surface};stroke:${t.big};stroke-width:4}.stand{fill:none;stroke:${t.big};stroke-width:4;stroke-linecap:round}`;
   const pc = `${rect(2, 2, 176, 110, 12, "screenframe")}
 <path class="stand" d="M90 114v14M58 130h64"/>
-${chip(18, 42, 66, "設定", "saved")}
-${chip(96, 42, 66, "ログ", "saved")}`;
-  const big = { b: true, c: "f-big" }, sub = "テレメトリの送信やクラウド同期はありません。";
-  if (W < 500) return svg(W, 250, theme, `${pc}
-${lines(0, 174, ["設定もログも、", "PCの中だけ。"], 26, 36, big)}
-${text(0, 244, sub, W < 400 ? 14 : 16, M)}`, css);
+${chip(18, 42, 66, "設定")}
+${chip(96, 42, 66, "ログ")}`;
+  const big = { b: true, c: "f-big" };
+  if (W < 500) return svg(W, 222, theme, `${pc}
+${lines(0, 174, ["設定もログも、", "PCの中だけ。"], 26, 36, big)}`, css);
   const wide = W >= 800;
   return svg(W, 134, theme, `${pc}
-${text(wide ? 222 : 206, wide ? 64 : 60, "設定もログも、PCの中だけ。", wide ? 30 : 26, big)}
-${text(wide ? 224 : 207, wide ? 104 : 94, sub, wide ? 18 : 16, M)}`, css);
+${text(wide ? 222 : 206, wide ? 68 : 66, "設定もログも、PCの中だけ。", wide ? 30 : 26, big)}`, css);
 }
 
 // ---- dev: one linked row per document ------------------------------------------------------
 export const DEV = [
-  ["contributing", "開発への参加", "開発環境の準備と変更の送り方", "CONTRIBUTING.md"],
-  ["verification", "検証記録", "動作の確認結果", "docs/verification/VERIFICATION.md"],
-  ["release", "リリースワークフロー", "配布ビルドの手順", ".github/workflows/release.yml"],
-  ["security", "セキュリティポリシー", "脆弱性の報告先", "SECURITY.md"],
-  ["license", "MIT License", "ソースコードのライセンス", "LICENSE"],
-  ["notices", "第三者ライセンス表記", "同梱するランタイムや素材", "THIRD-PARTY-NOTICES.md"],
+  ["contributing", "開発への参加", "CONTRIBUTING.md"],
+  ["verification", "検証記録", "docs/verification/VERIFICATION.md"],
+  ["release", "リリースワークフロー", ".github/workflows/release.yml"],
+  ["security", "セキュリティポリシー", "SECURITY.md"],
+  ["license", "MIT License", "LICENSE"],
+  ["notices", "第三者ライセンス表記", "THIRD-PARTY-NOTICES.md"],
 ];
-export function devRow([, name, desc], W, theme) {
-  const small = W < 500, H = small ? 70 : 58;
-  return svg(W, H, theme, `${text(0, small ? 30 : 36, name, small ? 19 : 21, B)}
-${small ? text(0, 54, desc, 15, M) : text(W >= 800 ? 300 : 250, 36, desc, 16, M)}
-${rise(W - 28, small ? 25 : 20, 18, 5)}
+export function devRow([, name], W, theme) {
+  const small = W < 500, H = small ? 52 : 56;
+  return svg(W, H, theme, `${text(0, H / 2 + 7, name, small ? 18 : 20, B)}
+${rise(W - 28, H / 2 - 9, 18, 5)}
 <path class="rule" d="M0 ${H - 1}H${W}"/>`, `.rule{stroke:${THEMES[theme].keyLine};stroke-width:1.5}`);
 }
 
