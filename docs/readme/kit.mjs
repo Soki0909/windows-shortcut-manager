@@ -5,22 +5,20 @@ export const THEMES = {
     panel: "#F4F6FA", line: "#E3E8F0", surface: "#FFFFFF", bar: "#F8FAFC", soft: "#DDE2EC",
     text: "#172033", muted: "#5B6478", key: "#FFFFFF", keyLine: "#C9D0DC",
     primary: "#4F46E5", onPrimary: "#FFFFFF", arrow: "#4F46E5",
-    saved: "#ECF8F3", savedLine: "#A9DCCB", savedText: "#126E54",
-    changed: "#F0EFFF", changedLine: "#C9C5FF", changedText: "#4338CA",
+    saved: "#126E54", onSaved: "#FFFFFF", onArrow: "#FFFFFF",
     console: "#171837", consoleText: "#E2E3FF", flow: "#667085",
-    hero: "#26246A", heroLine: "#26246A", heroText: "#FFFFFF", heroSub: "#C5C8FF", heroKey: "#4034AE", heroKeySide: "#171837", hit: "#FFFFFF", hitText: "#26246A", hitSide: "#9EA0FF",
-    deep: "#26246A", big: "#26246A", warn: "#FFF6E6", warnLine: "#E3B878", warnText: "#7A4100", gone: "#667085",
+    hero: "#26246A", heroLine: "#26246A", heroText: "#FFFFFF", heroSub: "#ECEEF4", heroKey: "#4034AE", heroKeySide: "#171837", keySide: "#171837", hit: "#FFFFFF", hitText: "#172033", hitSide: "#9EA0FF",
+    deep: "#26246A", big: "#26246A", gone: "#667085",
   },
   dark: {
     page: ["#0d1117", "#212830"],
     panel: "#1B1D42", line: "#3A3D78", surface: "#262956", bar: "#30346A", soft: "#474C8C",
-    text: "#F3F4FF", muted: "#B7BCE4", key: "#30346A", keyLine: "#5A5FA6",
+    text: "#F3F4FF", muted: "#B4B9C6", key: "#30346A", keyLine: "#5A5FA6",
     primary: "#5F58EC", onPrimary: "#FFFFFF", arrow: "#9EA0FF",
-    saved: "#16392F", savedLine: "#3E9C7D", savedText: "#8FE0C4",
-    changed: "#322F6E", changedLine: "#8886EA", changedText: "#D6D4FF",
+    saved: "#1F7A5E", onSaved: "#FFFFFF", onArrow: "#172033",
     console: "#0F1029", consoleText: "#E2E3FF", flow: "#A3A8D2",
-    hero: "#2A2874", heroLine: "#4843B4", heroText: "#FFFFFF", heroSub: "#C5C8FF", heroKey: "#4A40BC", heroKeySide: "#171837", hit: "#F3F4FF", hitText: "#26246A", hitSide: "#8886EA",
-    deep: "#3A33A8", big: "#C5C8FF", warn: "#3B2A12", warnLine: "#B98540", warnText: "#FFD9A0", gone: "#A3A8D2",
+    hero: "#2A2874", heroLine: "#4843B4", heroText: "#FFFFFF", heroSub: "#ECEEF4", heroKey: "#4A40BC", heroKeySide: "#171837", keySide: "#322C8C", hit: "#F3F4FF", hitText: "#172033", hitSide: "#8886EA",
+    deep: "#3A33A8", big: "#C5C8FF", gone: "#A3A8D2",
   },
 };
 export const FONT = `-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"`;
@@ -61,12 +59,12 @@ export function svg(w, h, theme, body, css = "") {
 <style>
 svg{font-family:${FONT}}
 ${fills}
-.text{fill:${t.text}}.muted{fill:${t.muted}}.onPrimary{fill:${t.onPrimary}}.savedText{fill:${t.savedText}}.changedText{fill:${t.changedText}}.consoleText{fill:${t.consoleText}}
+.text{fill:${t.text}}.muted{fill:${t.muted}}.onPrimary{fill:${t.onPrimary}}
 .panel{fill:${t.panel};stroke:${t.line}}.win{fill:${t.surface};stroke:${t.keyLine};stroke-width:1.5}.field{fill:${t.surface};stroke:${t.line}}
-.key{fill:${t.key};stroke:${t.keyLine};stroke-width:1.5}.saved{fill:${t.saved};stroke:${t.savedLine};stroke-width:1.5}.changed{fill:${t.changed};stroke:${t.changedLine};stroke-width:1.5}
+.key{fill:${t.key};stroke:${t.keyLine};stroke-width:1.5}.hitEdge{fill:${t.hit};stroke:${t.hitSide};stroke-width:1.5}
 .icon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
 .glyph{fill:none;stroke:${t.muted};stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.warn{fill:${t.warn};stroke:${t.warnLine};stroke-width:1.5}.gone{fill:none;stroke:${t.gone};stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:${t.hero};stroke:${t.heroLine}}
+.gone{fill:none;stroke:${t.gone};stroke-width:1.5;stroke-dasharray:5 4}.heroPanel{fill:${t.hero};stroke:${t.heroLine}}
 .plus{fill:none;stroke:${t.flow};stroke-width:2;stroke-linecap:round}.tab{fill:${t.bar};stroke:${t.keyLine}}.group{stroke:${t.arrow};stroke-width:3;stroke-linecap:round}
 .prompt{fill:none;stroke:${t.consoleText};stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dim{opacity:.55}
 .arrow{fill:none;stroke:${t.arrow};stroke-linecap:round;stroke-linejoin:round}
@@ -80,11 +78,6 @@ ${body}
 /** The same figure with empty space above it. GitHub drops margins, so the space is in the image. */
 export const spaced = (figure, top) => figure.replace(/ height="(\d+)" viewBox="0 0 (\S+) \1"/, (_, h, w) => ` height="${+h + top}" viewBox="0 ${-top} ${w} ${+h + top}"`);
 
-export const tile = (x, y, w, h, letter, label, state) => `<g>
-${rect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, 8, state)}
-${text(x + w / 2, y + (label ? h * 0.46 : h / 2 + 8), letter, 22, { b: true, a: "middle" })}
-${label ? text(x + w / 2, y + h * 0.81, label, 14, { a: "middle", c: state === "saved" ? "savedText" : state === "changed" ? "changedText" : "muted" }) : ""}
-</g>`;
 /** The same group twice, open above and folded below, because the key switches between the two. */
 export function tabGroup(w, h) {
   const cw = 26, x0 = 12 + cw + 5, tw = (w - 12 - x0) / 3, up = h > 90 ? 12 : 8, low = h - 22 - up;
@@ -106,16 +99,17 @@ ${text(x + w / 2, y + 20, s, 14, { a: "middle", b: hot || press ? 600 : 0, c: ho
 export const miniPage = (w, h) => `${windowFrame(0, 0, w, h, 22)}
 ${rect(12, 34, w * 0.45, 8, 4, "f-soft")}
 ${rect(12, 49, w - 24, 8, 4, "f-soft")}`;
-/** The logo's key on an open page: white (or indigo when it is the one to press), with a thick side. */
-export const pageKey = (x, y, w, h, label, { hit = false, down = false, size = Math.round(h * 0.42), depth = 7 } = {}) => {
-  const fy = down ? y + depth - 1 : y;
-  return `${rect(x, y + depth, w, h, 10, hit ? "f-deep" : "f-keyLine")}
-${hit ? rect(x, fy, w, h, 10, "f-primary") : rect(x + 0.75, fy + 0.75, w - 1.5, h - 1.5, 9.5, "key")}
-${label ? text(x + w / 2, fy + h / 2 + size * 0.36, label, size, { b: true, a: "middle", c: hit ? "onPrimary" : "text" }) : ""}`;
+/** The hero's key outside the hero panel. The one to press is white, so it gets an edge there. */
+export const pageKey = (x, y, w, h, label, { hit = false, size = Math.round(h * 0.42), depth = 7 } = {}) => {
+  const r = Math.min(12, Math.round(h * 0.24));
+  return `${rect(x, y + depth, w, h, r, hit ? "f-hitSide" : "f-keySide")}
+${hit ? rect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, r - 0.75, "hitEdge") : rect(x, y, w, h, r, "f-heroKey")}
+${text(x + w / 2, y + h / 2 + size * 0.36, label, size, { b: hit ? 700 : 600, a: "middle", c: hit ? "f-hitText" : "f-heroText" })}`;
 };
 /** Small app icon drawn from the logo's shapes, for "Shortcut Manager" in menus and title bars. */
 export const appIcon = (x, y, s) => `${rect(x, y + s * 0.06, s * 0.94, s * 0.94, s * 0.24, "f-deep")}
 ${rect(x + s * 0.08, y, s * 0.92, s * 0.92, s * 0.22, "f-primary")}
 <path class="icon" stroke-width="${+(s * 0.11).toFixed(2)}" d="M${x + s * 0.36} ${y + s * 0.64}L${x + s * 0.7} ${y + s * 0.3}M${x + s * 0.48} ${y + s * 0.3}H${x + s * 0.7}V${y + s * 0.52}"/>`;
-export const chip = (x, y, w, s, state) => `${rect(x + 0.75, y + 0.75, w - 1.5, 28.5, 8, state)}
-${text(x + w / 2, y + 20, s, 14, { a: "middle", c: state === "saved" ? "savedText" : "text" })}`;
+/** A label without an edge: plain, or solid green with white text for the app's 保存済み. */
+export const chip = (x, y, w, s, saved = false) => `${rect(x, y, w, 30, 8, saved ? "f-saved" : "f-soft")}
+${text(x + w / 2, y + 20, s, 14, { a: "middle", c: saved ? "f-onSaved" : "text" })}`;

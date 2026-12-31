@@ -5,14 +5,14 @@
 
 よく使うWebサイトやアプリを、Windowsのショートカットキーですぐに開ける無料のツールです。たとえば、毎日見るページを `Ctrl+Alt+Q` に登録しておけば、キーを押すだけで既定のブラウザーで開けます。
 
-**キーを押すと、すぐ開く。** Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いて`https://example.com/`の「サンプル」ページが表示される。設定を反映した後は、アプリを閉じても使えます。
+**キーを押すと、すぐ開く。** Ctrl、Alt、Qのキーを順に押すと、ブラウザーの窓が開いて`https://example.com/`の「サンプル」ページが表示される。
 
 Windows標準のショートカット機能を使うため、設定を反映した後は、Shortcut Managerを閉じてもキーを使えます。
 
-[Windows版インストーラーをダウンロード](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-Setup-win-x64-v1.0.1.exe)（v1.0.1、x64）。無料。管理者権限と.NET Runtimeの追加は不要。
+[Windows版をダウンロード](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-Setup-win-x64-v1.0.1.exe)
 
-- [GitHubの配布ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1)（ファイル一覧とSHA-256）
-- [画像付きの使い方](docs/quickstart/README.md)（インストールから登録まで）
+- [GitHubの配布ページ](https://github.com/Soki0909/windows-shortcut-manager/releases/tag/v1.0.1)
+- [画像付きの使い方](docs/quickstart/README.md)
 
 1. [登録できるもの](#登録できるもの)
 2. [クイックスタート](#クイックスタート)
@@ -37,14 +37,12 @@ Windows標準のショートカット機能を使うため、設定を反映し�
 
 配布ファイルは **Windows x64向け**です。管理者権限や .NET Runtime の追加インストールは不要です。
 
-[対応環境と検証状況](docs/verification/ENVIRONMENT_MATRIX.md)（Windowsの版ごとの確認）
+[対応環境と検証状況](docs/verification/ENVIRONMENT_MATRIX.md)
 
 GitHubの配布ページのAssetsからインストーラーをダウンロードして実行し、終わったらスタートメニューから「Shortcut Manager」を開く。
 
 1. GitHubの配布ページの「Assets（配布ファイル）」から `ShortcutManager-Setup-win-x64-v1.0.1.exe` をダウンロードして実行します。GitHubへのサインインは不要です。
 2. インストールが終わったら、Windowsのスタートメニューから「Shortcut Manager」を開きます。
-
-**注意。未署名のため、SmartScreenの警告が出ることがあります。**
 
 インストーラーは未署名のため、WindowsのSmartScreenが警告を表示することがあります。配布ページの `SHA256SUMS.txt` で、ダウンロードしたファイルの SHA-256 を照合できます。
 
@@ -68,7 +66,7 @@ Shortcut Managerとテストで開いたページを閉じ、`Ctrl+Alt+Q` を押
 
 Webサイト、Windowsアプリ、BAT・CMDファイルの登録には、Chrome拡張は不要です。
 
-[登録画面を見ながら進める](docs/quickstart/README.md)（画像付きの使い方）
+[登録画面を見ながら進める](docs/quickstart/README.md)
 
 反映後の一覧には、登録した「サンプル」が表示されます。
 
@@ -80,7 +78,7 @@ Chrome Web Storeでの配布は準備中です。現在はGitHubで配布して�
 
 Tab Bridgeの準備。1、ZIPを今後も使うフォルダーに展開する。2、そのフォルダーをChromeに読み込む。3、Tab Bridgeの「IDをコピー」で得たIDを、Shortcut Managerの「拡張機能ID」へ貼り付ける。4、Chromeのタブグループと同じグループ名を、Shortcut Managerで空いているキーに登録する。
 
-[Tab Bridgeをダウンロード](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-TabBridge-v1.0.1.zip)（ZIP・v1.0.1）
+[Tab Bridgeをダウンロード](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-TabBridge-v1.0.1.zip)
 
 1. 上のリンクからTab BridgeのZIPをダウンロードし、今後も使うフォルダーに展開します。
 2. 対象のタブグループがあるChromeプロファイルで `chrome://extensions` を開きます。「デベロッパー モード」を有効にし、「パッケージ化されていない拡張機能を読み込む」から `manifest.json` のあるフォルダーを選びます。
@@ -104,7 +102,7 @@ Windowsへの登録を更新するには、「確認と復旧」から「エク�
 
 症状別の案内は、アプリの「使い方」からオフラインでも確認できます。不具合の報告には、アプリのバージョン、Windowsのバージョン、再現手順を書いてください。設定ファイルや個人のURL・パスを添付せずに報告できます。
 
-[不具合を報告する](https://github.com/Soki0909/windows-shortcut-manager/issues)（GitHub Issues）
+[不具合を報告する](https://github.com/Soki0909/windows-shortcut-manager/issues)
 
 ## バックアップ・更新・削除
 
@@ -118,22 +116,22 @@ Windowsへの登録を更新するには、「確認と復旧」から「エク�
 
 **更新**。更新版のインストーラーを実行すると、設定とバックアップを引き継ぎます。更新前のバックアップや旧版に戻す手順はリリースノートに、Tab Bridgeの更新方法は拡張の更新手順にあります。
 
-- [リリースノート](docs/releases/v1.0.1.md)（更新前や旧版に戻す手順）
-- [拡張の更新手順](docs/verification/EXTENSION_UPDATE.md)（Tab Bridgeの更新）
+- [リリースノート](docs/releases/v1.0.1.md)
+- [拡張の更新手順](docs/verification/EXTENSION_UPDATE.md)
 
 **アンインストール**。Windowsの「インストールされているアプリ」から本体を削除できます。通常のアンインストールでは、設定、バックアップ、登録済みのショートカットキーは残ります。キーを解除したり保存データも削除したりするには、アンインストール前にアプリの「確認と復旧」→「削除の準備・データ削除と復元…」を開いてください。
 
-設定もログも、PCの中だけ。テレメトリの送信やクラウド同期はありません。
+設定もログも、PCの中だけ。
 
-[プライバシーポリシー](PRIVACY.md)（保存する項目と削除方法）
+[プライバシーポリシー](PRIVACY.md)
 
 ## 開発・ライセンス
 
-- [開発への参加](CONTRIBUTING.md): 開発環境の準備と変更の送り方
-- [検証記録](docs/verification/VERIFICATION.md): 動作の確認結果
-- [リリースワークフロー](.github/workflows/release.yml): 配布ビルドの手順
-- [MIT License](LICENSE): ソースコードのライセンス
-- [第三者ライセンス表記](THIRD-PARTY-NOTICES.md): 同梱するランタイムや素材
-- [セキュリティポリシー](SECURITY.md): 脆弱性の報告先
+- [開発への参加](CONTRIBUTING.md)
+- [検証記録](docs/verification/VERIFICATION.md)
+- [リリースワークフロー](.github/workflows/release.yml)
+- [MIT License](LICENSE)
+- [第三者ライセンス表記](THIRD-PARTY-NOTICES.md)
+- [セキュリティポリシー](SECURITY.md)
 
 まずは1つ、登録してみる。[Windows版をダウンロード](https://github.com/Soki0909/windows-shortcut-manager/releases/download/v1.0.1/ShortcutManager-Setup-win-x64-v1.0.1.exe)
