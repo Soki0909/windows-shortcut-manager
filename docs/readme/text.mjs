@@ -35,7 +35,7 @@ export function readmeText(readme, figures) {
     if (!s.includes(from)) throw new Error(`README.md no longer says "${from}": update REWORD in text.mjs`);
     s = s.replaceAll(from, to);
   }
-  const region = /<!-- github-readme-svg:([\w-]+) -->\n[\s\S]*?<!-- \/github-readme-svg -->/g;
+  const region = /<!-- draw-readme:([\w-]+) -->\n[\s\S]*?<!-- \/draw-readme -->/g;
   const draw = (block) => [...block.matchAll(region)].map((m) => code(figure(m[1], figures[m[1]])));
   s = s.replace(/<(p|h\d)>\n[\s\S]*?<\/\1>/g, (block, tag) => {
     const parts = draw(block);

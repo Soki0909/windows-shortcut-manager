@@ -1,5 +1,5 @@
 // README figures. Run from the repository root:  node docs/readme/build.mjs
-// Writes docs/readme/*.svg, the alt text in github-readme-svg.config.json and README-text.md (the README
+// Writes docs/readme/*.svg, the alt text in draw-readme.config.json and README-text.md (the README
 // without images, from README.md and the data here). Do not edit these by hand.
 //
 // Where the look comes from
@@ -170,7 +170,7 @@ const config = {
   tiers: [{ id: "narrow", from: 0, drawn: 324 }, { id: "compact", from: 400, drawn: 424 }, { id: "mid", from: 555, drawn: 620 }, { id: "wide", from: 809, drawn: 838, suffix: "" }],
   figures: Object.fromEntries(Object.entries(FIGURES).map(([n, [, o]]) => [n, o])),
 };
-writeFileSync(join(repo, "github-readme-svg.config.json"), (JSON.stringify(config, null, 2) + "\n").replace(/\n/g, "\r\n"));
+writeFileSync(join(repo, "draw-readme.config.json"), (JSON.stringify(config, null, 2) + "\n").replace(/\n/g, "\r\n"));
 const parts = { hero: { head: HEAD, story: STORY } }; // not in the config
 const figures = Object.fromEntries(Object.entries(config.figures).map(([n, o]) => [n, { ...o, ...parts[n] }]));
 writeFileSync(join(repo, "README-text.md"), readmeText(readFileSync(join(repo, "README.md"), "utf8"), figures).replace(/\n/g, "\r\n"));
